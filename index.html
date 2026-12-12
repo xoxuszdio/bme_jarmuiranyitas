@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika & Kódok</title>
+    
+    <!-- Matekos képletek megjelenítéséhez (MathJax) -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- Kódok színezéséhez (Highlight.js) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.6; color: #222; scroll-behavior: smooth; }
+        nav { position: sticky; top: 0; background: #111; color: white; padding: 15px 30px; display: flex; gap: 20px; z-index: 100; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        section { padding: 80px 10%; min-height: 100vh; }
+        
+        /* Matekos szekció stílusa */
+        #matek { background: #f4f6f9; }
+        .matek-blokk { background: white; padding: 25px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        /* Kódos szekció stílusa */
+        #kodok { background: #1e1e1e; color: #f0f0f0; }
+        .projekt { margin-bottom: 40px; border: 1px solid #333; padding: 20px; border-radius: 10px; background: #252526; }
+        pre { border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+    <!-- Felső menü -->
+    <nav>
+        <a href="#matek">Matematika</a>
+        <a href="#kodok">Saját Kódjaim</a>
+    </nav>
+
+    <!-- 1. SZEKCIÓ: MATEMATIKA (pár görgetésnyi tartalom) -->
+    <section id="matek">
+        <h1>Matematikai Alapok és Képletek</h1>
+        <p>Görgess lejjebb a tételekért, vagy ugorj egyből a kódjaimhoz.</p>
+
+        <div class="matek-blokk">
+            <h2>1. Másodfokú egyenlet megoldóképlete</h2>
+            <p>Az \( ax^2 + bx + c = 0 \) egyenlet gyökei:</p>
+            $$x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+        </div>
+
+        <div class="matek-blokk">
+            <h2>2. Euler-azonosság</h2>
+            <p>A matematika egyik legszebb összefüggése:</p>
+            $$e^{i\pi} + 1 = 0$$
+        </div>
+
+        <div class="matek-blokk">
+            <h2>3. Határozott integrál</h2>
+            <p>A görbe alatti terület számítása \([a, b]\) intervallumon:</p>
+            $$\int_{a}^{b} f(x)\,dx = F(b) - F(a)$$
+        </div>
+    </section>
+
+    <!-- 2. SZEKCIÓ: SAJÁT KÓDOK -->
+    <section id="kodok">
+        <h1>Feltöltött Kódjaim</h1>
+        <p>Itt találod a saját projektjeimet és kódrészleteimet.</p>
+
+        <div class="projekt">
+            <h2>Projekt #1: Példa C / Python kód</h2>
+            <p>Rövid leírás arról, hogy mit csinál ez a program.</p>
+            <pre><code class="language-c">
+#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Szia! Ez mar a sajat kodom.\n");
+    return 0;
+}
+            </code></pre>
+        </div>
+
+        <div class="projekt">
+            <h2>Projekt #2: Második kód</h2>
+            <p>Ide jöhet a következő feltöltött kódod.</p>
+            <pre><code class="language-python">
+def faktorialis(n):
+    return 1 if n == 0 else n * faktorialis(n - 1)
+
+print(faktorialis(5))
+            </code></pre>
+        </div>
+    </section>
+
+</body>
+</html>
