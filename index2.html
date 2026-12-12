@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Járműirányítás 1 – Állapottér reprezentáció és MATLAB kódok</title>
+    
+    <!-- Matekos képletek megjelenítéséhez (MathJax) -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <!-- Kódok színezéséhez (Highlight.js) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/googlecode.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Arial, Helvetica, "DejaVu Sans", sans-serif;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #1a1a1a;
+            background-color: #ffffff;
+            margin: 0 auto;
+            max-width: 920px;
+            padding: 15px 28px 60px 28px;
+        }
+
+        a { color: #003399; text-decoration: none; }
+        a:hover { text-decoration: underline; color: #001a66; }
+
+        /* Felső és alsó TÁMOP / DocBook navigációs fejléc */
+        .navheader, .navfooter {
+            width: 100%;
+            border-bottom: 1px solid #b0c4de;
+            padding: 6px 0;
+            margin-bottom: 22px;
+            font-size: 12px;
+            color: #333;
+        }
+        .navfooter {
+            border-bottom: none;
+            border-top: 1px solid #b0c4de;
+            margin-top: 40px;
+            padding-top: 10px;
+        }
+        .nav-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .nav-table th {
+            font-size: 13px;
+            font-weight: bold;
+            color: #003366;
+            padding-bottom: 4px;
+        }
+        .nav-left { text-align: left; width: 25%; }
+        .nav-center { text-align: center; width: 50%; }
+        .nav-right { text-align: right; width: 25%; }
+
+        /* Fejezet- és alfejezetcímek */
+        h1.chapter-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 6px;
+            margin-top: 10px;
+            margin-bottom: 18px;
+        }
+        h2.section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #003366;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 4px;
+            margin-top: 34px;
+            margin-bottom: 12px;
+        }
+        h3.subsection-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #1f497d;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* Tartalomjegyzék (TOC) */
+        .toc {
+            background-color: #f4f7fa;
+            border: 1px solid #d0dce8;
+            padding: 14px 22px;
+            margin-bottom: 28px;
+        }
+        .toc-title {
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .toc ul {
+            list-style: none;
+            margin: 0;
+            padding-left: 0;
+        }
+        .toc ul ul {
+            padding-left: 22px;
+            margin-top: 3px;
+            margin-bottom: 5px;
+        }
+        .toc li { margin-bottom: 3px; }
+
+        /* Számozott egyenlet sor (DocBook stílus) */
+        .equation-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 14px 0;
+            padding: 4px 0;
+        }
+        .equation-math {
+            flex-grow: 1;
+            text-align: center;
+        }
+        .equation-num {
+            width: 65px;
+            text-align: right;
+            color: #444;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* Megjegyzés / Definíció keret */
+        .note-box {
+            background-color: #f8f9fb;
+            border-left: 4px solid #336699;
+            border-top: 1px solid #e1e6eb;
+            border-right: 1px solid #e1e6eb;
+            border-bottom: 1px solid #e1e6eb;
+            padding: 12px 18px;
+            margin: 18px 0;
+        }
+        .note-title {
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 4px;
+        }
+
+        /* Kidolgozott feladat / MATLAB kód blokk */
+        .programlisting-box {
+            margin: 16px 0 26px 0;
+            border: 1px solid #cccccc;
+            background-color: #f9f9f9;
+        }
+        .program-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #eef3f8;
+            border-bottom: 1px solid #cccccc;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #003366;
+        }
+        .copy-btn {
+            background: #ffffff;
+            border: 1px solid #99b3cc;
+            color: #003366;
+            padding: 2px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: #dce6f2; }
+        pre {
+            margin: 0;
+            padding: 12px 14px;
+            overflow-x: auto;
+            background: #fbfbfb !important;
+        }
+        code {
+            font-family: "Consolas", "DejaVu Sans Mono", "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Felső navigációs sáv (BME MOGI TÁMOP stílus) -->
+    <div class="navheader">
+        <table class="nav-table">
+            <tr>
+                <th colspan="3" class="nav-center">Járműirányítás 1 – Elméleti összefoglaló és MATLAB kódtár</th>
+            </tr>
+            <tr>
+                <td class="nav-left"><a href="#tartalom">Tartalomjegyzék</a></td>
+                <td class="nav-center"><a href="#elmelet">1. Elméleti alapok</a></td>
+                <td class="nav-right"><a href="#kodok">2. Kidolgozott MATLAB kódok &raquo;</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Fő fejezetcím -->
+    <h1 class="chapter-title">1. fejezet – Állapottér reprezentáció és irányítástechnikai kódok</h1>
+
+    <!-- Tartalomjegyzék -->
+    <div class="toc" id="tartalom">
+        <div class="toc-title">Tartalom</div>
+        <ul>
+            <li><a href="#sec-1-1">1.1. Lineáris időinvariáns (LTI) rendszerek állapottér egyenletei</a>
+                <ul>
+                    <li><a href="#sec-1-1-1">1.1.1. Átviteli függvény és pólusok kapcsolata</a></li>
+                    <li><a href="#sec-1-1-2">1.1.2. Állapotvisszacsatolás és pólusáthelyezés</a></li>
+                </ul>
+            </li>
+            <li><a href="#kodok">1.2. Kidolgozott MATLAB feladatok (ZH segédlet)</a>
+                <ul>
+                    <li><a href="#kod-1">1.2.1. Állapottér modell létrehozása, pólusok és irányíthatóság</a></li>
+                    <li><a href="#kod-2">1.2.2. Állapotvisszacsatolás tervezése (Ackermann-formula / place)</a></li>
+                    <li><a href="#kod-3">1.2.3. Megfigyelő (állapotbecslő) és ugrásválasz szimuláció</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 1. SZEKCIÓ: MATEMATIKA ÉS ELMÉLET -->
+    <div id="elmelet">
+        <h2 class="section-title" id="sec-1-1">1.1. Lineáris időinvariáns (LTI) rendszerek állapottér egyenletei</h2>
+        <p>
+            A folytonos idejű lineáris időinvariáns (LTI) dinamikai rendszerek szokásos állapotváltozós leírása zérus kezdeti feltételek mellett két mátrixegyenlettel adható meg:
+        </p>
+
+        <div class="equation-row">
+            <div class="equation-math">$$\dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t)$$</div>
+            <div class="equation-num">(1.1)</div>
+        </div>
+        <div class="equation-row">
+            <div class="equation-math">$$\mathbf{y}(t) = \mathbf{C}\mathbf{x}(t) + \mathbf{D}\mathbf{u}(t)$$</div>
+            <div class="equation-num">(1.2)</div>
+        </div>
+
+        <p>
+            ahol \(\mathbf{x}(t) \in \mathbb{R}^n\) az állapotváltozók oszlopvektora, \(\mathbf{u}(t) \in \mathbb{R}^m\) a bemenetek oszlopvektora, \(\mathbf{y}(t) \in \mathbb{R}^p\) a kimenetek oszlopvektora, míg \(\mathbf{A}\) a rendszermátrix, \(\mathbf{B}\) a bemeneti mátrix, \(\mathbf{C}\) a kimeneti mátrix, \(\mathbf{D}\) pedig az előrecsatolási mátrix.
+        </p>
+
+        <div class="note-box">
+            <div class="note-title">Megjegyzés (Stabilitási feltétel)</div>
+            Folytonos idejű LTI rendszer akkor és csak akkor aszimptotikusan stabilis, ha a rendszermátrix \(\mathbf{A}\) minden sajátértékének valós része szigorúan negatív: \(\text{Re}(\lambda_i) < 0\).
+        </div>
+
+        <h3 class="subsection-title" id="sec-1-1-1">1.1.1. Átviteli függvény és pólusok kapcsolata</h3>
+        <p>
+            Az (1.1) és (1.2) egyenletek Laplace-transzformálásával (zérus kezdeti feltételek mellett) az átviteli függvény mátrix:
+        </p>
+
+        <div class="equation-row">
+            <div class="equation-math">$$\mathbf{W}(s) = \mathbf{C}(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B} + \mathbf{D}$$</div>
+            <div class="equation-num">(1.3)</div>
+        </div>
+
+        <p>
+            Az átviteli függvény pólusai megegyeznek az \(\mathbf{A}\) rendszermátrix sajátértékeivel, amelyek a karakterisztikus egyenletből számíthatók:
+        </p>
+
+        <div class="equation-row">
+            <div class="equation-math">$$\det(s\mathbf{I} - \mathbf{A}) = 0$$</div>
+            <div class="equation-num">(1.4)</div>
+        </div>
+
+        <h3 class="subsection-title" id="sec-1-1-2">1.1.2. Állapotvisszacsatolás és irányíthatóság</h3>
+        <p>
+            Lineáris állapotvisszacsatolás esetén a beavatkozó jelet az \(\mathbf{u}(t) = -\mathbf{K}\mathbf{x}(t) + \mathbf{r}(t)\) törvény szerint képezzük. Ekkor a zárt kör rendszermátrixa \(\mathbf{A}_z = \mathbf{A} - \mathbf{B}\mathbf{K}\) alakú lesz. A pólusok tetszőleges áthelyezhetőségének feltétele, hogy az irányíthatósági mátrix teljes rangú legyen:
+        </p>
+
+        <div class="equation-row">
+            <div class="equation-math">$$\mathbf{M}_i = \begin{bmatrix} \mathbf{B} & \mathbf{A}\mathbf{B} & \mathbf{A}^2\mathbf{B} & \dots & \mathbf{A}^{n-1}\mathbf{B} \end{bmatrix}, \qquad \text{rank}(\mathbf{M}_i) = n$$</div>
+            <div class="equation-num">(1.5)</div>
+        </div>
+    </div>
+
+    <!-- 2. SZEKCIÓ: FELTÖLTÖTT / KIDOLGOZOTT KÓDOK ZH-HOZ -->
+    <div id="kodok">
+        <h2 class="section-title">1.2. Kidolgozott MATLAB feladatok (ZH segédlet)</h2>
+        <p>
+            Az alábbi szkriptek soronkénti magyarázattal tartalmazzák a leggyakoribb ZH-feladatok (állapottér modell felírása, stabilitásvizsgálat, pólusáthelyezés, megfigyelő tervezés) megoldását.
+        </p>
+
+        <!-- 1. kód -->
+        <h3 class="subsection-title" id="kod-1">1.2.1. Állapottér modell létrehozása, pólusok és irányíthatóság vizsgálata</h3>
+        <div class="programlisting-box">
+            <div class="program-header">
+                <span>1. feladat – Alaprendszer elemzése (MATLAB)</span>
+                <button class="copy-btn" onclick="copyCode('code1')">Kód másolása</button>
+            </div>
+            <pre><code id="code1" class="language-matlab">clear; clc; close all;          % Munkaterület, parancsablak és ábrák törlése
+
+% 1. Rendszermátrixok definiálása (példa 2. rendű mechanikai rendszerre)
+A = [0 1; -4 -2];               % Rendszermátrix (n x n)
+B = [0; 1];                     % Bemeneti mátrix (n x m)
+C = [1 0];                      % Kimeneti mátrix (p x n)
+D = 0;                          % Előrecsatolási mátrix (általában 0)
+
+% 2. Állapottér modell és átviteli függvény létrehozása
+sys = ss(A, B, C, D);           % State-Space (állapottér) objektum létrehozása
+W = tf(sys);                    % Átviteli függvény kiszámítása az állapottérből
+
+% 3. Sajátértékek (pólusok) és stabilitás ellenőrzése
+polusok = eig(A);               % A mátrix sajátértékei = rendszer pólusai
+% Ha minden pólus valós része < 0, a rendszer aszimptotikusan stabilis!
+
+% 4. Irányíthatóság és megfigyelhetőség vizsgálata
+Mi = ctrb(A, B);                % Irányíthatósági mátrix: [B, A*B, ...]
+rang_i = rank(Mi);              % Ha rang_i == length(A), akkor irányítható
+
+Mo = obsv(A, C);                % Megfigyelhetőségi mátrix: [C; C*A; ...]
+rang_o = rank(Mo);              % Ha rang_o == length(A), akkor megfigyelhető</code></pre>
+        </div>
+
+        <!-- 2. kód -->
+        <h3 class="subsection-title" id="kod-2">1.2.2. Állapotvisszacsatolás (K) és referenciajel-kompenzáció (N)</h3>
+        <div class="programlisting-box">
+            <div class="program-header">
+                <span>2. feladat – Pólusáthelyezés és stacionárius hiba kinullázása (MATLAB)</span>
+                <button class="copy-btn" onclick="copyCode('code2')">Kód másolása</button>
+            </div>
+            <pre><code id="code2" class="language-matlab">% Előírt zárt kör pólusok megadása (például -5 és -6)
+P_eloir = [-5, -6];             % Ide akarjuk eltolni a rendszer pólusait
+
+% Állapotvisszacsatoló erősítésvektor (K) számítása
+K = acker(A, B, P_eloir);       % SISO rendszerre Ackermann-formulával
+% K = place(A, B, P_eloir);     % Alternatíva (több bemenetre is jó, de nem lehet többszörös pólus)
+
+% Zárt kör rendszermátrixa visszacsatolás után: A_zart = A - B*K
+A_zart = A - B * K;             % Ellenőrzés: eig(A_zart) meg kell egyezzen P_eloir-ral!
+
+% Referenciajel-kompenzációs erősítés (N) számítása (hogy egységugrásra 1-re álljon be)
+% Képlet: N = -1 / (C * inv(A - B*K) * B)
+N = -1 / (C * ((A - B * K) \ B)); 
+
+% Zárt rendszer létrehozása és ugrásválasz kirajzolása
+sys_zart = ss(A - B * K, B * N, C, D);
+figure;
+step(sys_zart);                 % Egységugrás-válasz ábrázolása
+grid on;
+title('Zárt kör ugrásválasza állapotvisszacsatolással');</code></pre>
+        </div>
+
+        <!-- 3. kód -->
+        <h3 class="subsection-title" id="kod-3">1.2.3. Megfigyelő (Luenberger-állapotbecslő) tervezése</h3>
+        <div class="programlisting-box">
+            <div class="program-header">
+                <span>3. feladat – Állapotmegfigyelő erősítés (L) számítása (MATLAB)</span>
+                <button class="copy-btn" onclick="copyCode('code3')">Kód másolása</button>
+            </div>
+            <pre><code id="code3" class="language-matlab">% A megfigyelő pólusait 3-5-ször gyorsabbra (negatívabbra) választjuk, mint a zárt körét
+P_obs = [-20, -25];             % Megfigyelő előírt pólusai
+
+% Dualitás elve alapján (A', C' transzponáltakkal számolunk, majd transzponáljuk az eredményt)
+L = acker(A', C', P_obs)';      % Megfigyelő erősítésvektor (n x p)
+
+% Megfigyelő hibadinamikájának ellenőrzése: (A - L*C) sajátértékei
+A_obs = A - L * C;              % eig(A_obs) meg kell egyezzen P_obs-szal!
+
+% Teljes (megfigyelőre alapozott) szabályozott kör összeállítása
+sys_reg = reg(sys, K, L);       % Beépített MATLAB függvény szabályozó + megfigyelő összekötésére</code></pre>
+        </div>
+    </div>
+
+    <!-- Alsó navigációs sáv -->
+    <div class="navfooter">
+        <table class="nav-table">
+            <tr>
+                <td class="nav-left"><a href="#tartalom">&laquo; Vissza a tetejére</a></td>
+                <td class="nav-center"><a href="#elmelet">Elméleti képletek</a></td>
+                <td class="nav-right"><a href="#kodok">MATLAB kódok</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function copyCode(elementId) {
+            const codeText = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                alert("A MATLAB kód kimásolva a vágólapra!");
+            });
+        }
+    </script>
+
+</body>
+</html>
