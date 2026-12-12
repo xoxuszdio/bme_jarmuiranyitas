@@ -115,4 +115,336 @@
         .nav-box h3 {
             margin: 0 0 8px 0;
             font-size: 12px;
-            font-weight:
+            font-weight: normal;
+            color: #54595d;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 4px;
+        }
+        .nav-box ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-box li { margin-bottom: 4px; font-size: 13px; }
+
+        /* Középső tartalmi rész */
+        .main-content {
+            flex-grow: 1;
+            padding: 24px 40px 60px 40px;
+            max-width: 1100px;
+        }
+
+        /* Főcím kék aláhúzással */
+        h1.page-title {
+            font-family: "Linux Libertine", Georgia, Times, serif;
+            font-size: 28px;
+            font-weight: normal;
+            margin: 0;
+            padding-bottom: 4px;
+            border-bottom: 3px solid var(--wiki-accent);
+            color: #000;
+        }
+        .subtitle {
+            font-style: italic;
+            font-size: 12px;
+            color: #54595d;
+            margin-top: 4px;
+            margin-bottom: 14px;
+        }
+
+        /* Fülek (Kezdőlap, Matematika, Kódok) */
+        .wiki-tabs {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .tab-group { display: flex; gap: 16px; }
+        .tab {
+            padding: 6px 2px;
+            color: var(--wiki-blue);
+            cursor: pointer;
+        }
+        .tab.active {
+            color: #000;
+            font-weight: bold;
+            border-bottom: 2px solid var(--wiki-accent);
+        }
+
+        /* Szekció címsorok (szürke aláhúzással) */
+        h2.section-heading {
+            font-family: "Linux Libertine", Georgia, Times, serif;
+            font-size: 22px;
+            font-weight: normal;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 3px;
+            margin-top: 32px;
+            margin-bottom: 14px;
+            color: #000;
+        }
+
+        /* Kétoszlopos elrendezés a képen látott módon */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 10px;
+        }
+
+        /* Wiki információs / képlet doboz */
+        .wiki-box {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            padding: 14px 18px;
+            margin: 16px 0;
+        }
+        .wiki-box-title {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #000;
+        }
+
+        /* Kódblokk Wiki stílusban */
+        .code-entry {
+            margin-bottom: 28px;
+            border: 1px solid var(--border-light);
+            background: #f8f9fa;
+            padding: 16px;
+        }
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 6px;
+        }
+        .code-title { font-weight: bold; font-size: 15px; }
+        .copy-btn {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 3px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        .copy-btn:hover { background: #eaecf0; }
+        pre { margin: 0; border: 1px solid #eaecf0; background: #fff !important; }
+        code { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+
+        @media (max-width: 800px) {
+            .page-wrapper { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); }
+            .two-columns { grid-template-columns: 1fr; }
+            .main-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Felső fejléc -->
+    <header class="top-header">
+        <a href="#kezdolap" class="site-title">Járműirányítás Wiki</a>
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterContent()" placeholder="Keresés ezen: Matematika és Kódok...">
+            <span>🔍</span>
+        </div>
+        <div class="header-right">BME KJK • Saját jegyzetek</div>
+    </header>
+
+    <div class="page-wrapper">
+        <!-- Bal oldalsáv -->
+        <aside class="sidebar">
+            <div class="wiki-logo">
+                <div class="wiki-logo-text">
+                    <span style="color:#00529b;">W</span><span style="color:#e35205;">I</span><span style="color:#00529b;">K</span><span style="color:#e35205;">I</span>
+                </div>
+                <div class="wiki-logo-sub">Matematika & Kódok</div>
+            </div>
+
+            <div class="nav-box">
+                <h3>Navigáció</h3>
+                <ul>
+                    <li><a href="#kezdolap">Kezdőlap</a></li>
+                    <li><a href="#matek-alapok">Matematikai alapok</a></li>
+                    <li><a href="#differencial">Differenciálegyenletek</a></li>
+                    <li><a href="#kodok">Feltöltött kódok</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-box">
+                <h3>Témakörök</h3>
+                <ul>
+                    <li><a href="#kod-1">1. Mátrixműveletek (C)</a></li>
+                    <li><a href="#kod-2">2. PID szabályozó (Python)</a></li>
+                    <li><a href="#kod-3">3. Átviteli függvény (MATLAB)</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Középső tartalom -->
+        <main class="main-content" id="kezdolap">
+            <h1 class="page-title">Kezdőlap</h1>
+            <div class="subtitle">A Járműirányítás Wikiből</div>
+
+            <div class="wiki-tabs">
+                <div class="tab-group">
+                    <a href="#kezdolap" class="tab active">📄 Kezdőlap</a>
+                    <a href="#matek-alapok" class="tab">∑ Matematika</a>
+                    <a href="#kodok" class="tab">💻 Kódtár</a>
+                </div>
+                <div class="tab-group">
+                    <a href="#kodok" class="tab">[ ] Lapforrás</a>
+                </div>
+            </div>
+
+            <!-- Bevezető rész -->
+            <h2 class="section-heading">Matematika és Irányítástechnika Wiki</h2>
+            <p>
+                Üdvözlünk a saját tanulmányi és kódtár oldalon! Az oldal felső részében a legfontosabb matematikai összefüggések és képletek találhatók, lejjebb görgetve pedig a saját feltöltött forráskódjaim érhetők el.
+            </p>
+            <p>
+                <strong>Gyors ugrás:</strong> 
+                <a href="#matek-alapok">Analízis és Mátrixok</a> • 
+                <a href="#differencial">Laplace-transzformáció</a> • 
+                <a href="#kodok">Saját kódjaim megtekintése</a>
+            </p>
+
+            <!-- 1. RÉSZ: MATEMATIKA (kétoszlopos és wiki dobozos elrendezés) -->
+            <div class="two-columns" id="matek-alapok">
+                <div>
+                    <h2 class="section-heading">Lineáris algebra</h2>
+                    <p>Az állapottér-leírás alapja a mátrixok sajátérték-feladata és az inverz számítás:</p>
+                    <div class="wiki-box">
+                        <div class="wiki-box-title">Karakterisztikus egyenlet</div>
+                        $$\det(\lambda \mathbf{I} - \mathbf{A}) = 0$$
+                    </div>
+                    <p>Egy \(2 \times 2\)-es mátrix inverze reguláris esetben (\(\det \mathbf{A} \neq 0\)):</p>
+                    $$\mathbf{A}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+                </div>
+
+                <div>
+                    <h2 class="section-heading">Analízis és Integrálás</h2>
+                    <p>Folytonos rendszerek vizsgálatánál alapvető a határozott integrál és a Taylor-sorfejtés:</p>
+                    <div class="wiki-box">
+                        <div class="wiki-box-title">Newton–Leibniz-tétel</div>
+                        $$\int_{a}^{b} f(x)\,dx = F(b) - F(a)$$
+                    </div>
+                    <p>Az exponenciális függvény hatványsora:</p>
+                    $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$$
+                </div>
+            </div>
+
+            <div id="differencial">
+                <h2 class="section-heading">Differenciálegyenletek és Laplace-transzformáció</h2>
+                <p>Lineáris időinvariáns (LTI) rendszerek átviteli függvénye zérus kezdeti feltételek mellett az impulzusválasz Laplace-transzformáltja:</p>
+                <div class="wiki-box">
+                    <div class="wiki-box-title">Definíció és Átviteli függvény</div>
+                    $$F(s) = \mathcal{L}\{f(t)\} = \int_{0}^{\infty} f(t) e^{-st}\,dt \qquad \Longrightarrow \qquad W(s) = \frac{Y(s)}{U(s)}$$
+                </div>
+            </div>
+
+            <!-- 2. RÉSZ: FELTÖLTÖTT KÓDOK -->
+            <div id="kodok" style="margin-top: 50px;">
+                <h1 class="page-title">Feltöltött Kódjaim</h1>
+                <div class="subtitle">Forráskódok és algoritmusok gyűjteménye</div>
+
+                <!-- 1. kód -->
+                <div class="code-entry searchable" id="kod-1">
+                    <div class="code-header">
+                        <span class="code-title">1. Numerikus integrálás – Trapézszabály (C)</span>
+                        <button class="copy-btn" onclick="copyCode('code1')">Másolás</button>
+                    </div>
+                    <p>Határozott integrál közelítése \(n\) részintervallumra osztva.</p>
+                    <pre><code id="code1" class="language-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+double f(double x) {
+    return sin(x);
+}
+
+double trapez(double a, double b, int n) {
+    double h = (b - a) / n;
+    double osszeg = 0.5 * (f(a) + f(b));
+    for (int i = 1; i &lt; n; i++) {
+        osszeg += f(a + i * h);
+    }
+    return osszeg * h;
+}
+
+int main() {
+    printf("Integrál értéke: %.6f\n", trapez(0, M_PI, 1000));
+    return 0;
+}</code></pre>
+                </div>
+
+                <!-- 2. kód -->
+                <div class="code-entry searchable" id="kod-2">
+                    <div class="code-header">
+                        <span class="code-title">2. Diszkrét PID szabályozó szimuláció (Python)</span>
+                        <button class="copy-btn" onclick="copyCode('code2')">Másolás</button>
+                    </div>
+                    <p>Egyszerű idődiszkrét PID szabályozó lépésenkénti számítása.</p>
+                    <pre><code id="code2" class="language-python">class PID:
+    def __init__(self, Kp, Ki, Kd, dt):
+        self.Kp, self.Ki, self.Kd = Kp, Ki, Kd
+        self.dt = dt
+        self.integral = 0.0
+        self.prev_error = 0.0
+
+    def update(self, setpoint, measured):
+        error = setpoint - measured
+        self.integral += error * self.dt
+        derivative = (error - self.prev_error) / self.dt
+        self.prev_error = error
+        return self.Kp * error + self.Ki * self.integral + self.Kd * derivative</code></pre>
+                </div>
+
+                <!-- 3. kód -->
+                <div class="code-entry searchable" id="kod-3">
+                    <div class="code-header">
+                        <span class="code-title">3. Átviteli függvény ugrásválasza (MATLAB)</span>
+                        <button class="copy-btn" onclick="copyCode('code3')">Másolás</button>
+                    </div>
+                    <p>Másodrendű lengőtag vizsgálata és Bode-diagram rajzolása.</p>
+                    <pre><code id="code3" class="language-matlab">s = tf('s');
+W = 10 / (s^2 + 2*s + 10);
+
+figure;
+subplot(2,1,1);
+step(W);
+title('Ugrásválasz');
+grid on;
+
+subplot(2,1,2);
+bode(W);
+grid on;</code></pre>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Kód másolása gomb funkció
+        function copyCode(elementId) {
+            const codeText = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                alert("Kód kimásolva a vágólapra!");
+            });
+        }
+
+        // Felső keresősáv működése a kódok között
+        function filterContent() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const entries = document.querySelectorAll('.searchable');
+            entries.forEach(entry => {
+                const text = entry.innerText.toLowerCase();
+                entry.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</html>
