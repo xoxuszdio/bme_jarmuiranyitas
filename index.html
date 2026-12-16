@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Járműirányítás I. – Rendszermodellezés és átviteli függvények – VIK Wiki</title>
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="Képernyőfelvétel (957).png">
 
     <!-- Matekos képletek megjelenítéséhez (MathJax) -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -433,7 +433,7 @@
                     <li><a href="#feladat-1"><span class="toc-num">1</span> 1. példafeladat – Kéttömegű mechanikai lengőrendszer</a></li>
                     <li><a href="#feladat-2"><span class="toc-num">2</span> 2. példafeladat – Csatolt elsőrendű dinamikai rendszer</a></li>
                     <li><a href="#feladat-3"><span class="toc-num">3</span> 3. példafeladat – Harmadrendű átviteli függvény és rezonanciacsúcs</a></li>
-                    <li><a href="#feladat-4"><span class="toc-num">4</span> 4. példafeladat – (következő feladat)</a></li>
+                    <li><a href="#feladat-4"><span class="toc-num">4</span> 4. példafeladat – Vezetőfülke és ülés állapottér modellje</a></li>
                 </ul>
             </div>
 
@@ -759,15 +759,109 @@ ylabel('Amplitúdó');                % Függőleges tengely felirata</code></pr
             </div>
 
             <!-- ===================================================================== -->
-            <!-- 4. PÉLDAFELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- 4. PÉLDAFELADAT BLOKK -->
             <!-- ===================================================================== -->
-            <h2 class="section-heading" id="feladat-4">4. példafeladat</h2>
+            <h2 class="section-heading" id="feladat-4">4. példafeladat – Vezetőfülke és ülés állapottér modellje</h2>
             <div class="task-card searchable">
                 <div class="task-card-header">
-                    <span>4. kidolgozott példa</span>
+                    <span>4. kidolgozott példa – Állapottér-reprezentáció, Bode-csúcs, pólusok, zérusok és időtartományi válaszok</span>
                 </div>
                 <div class="task-card-body">
-                    <p><em>Ide kerül a 4. feladat kidolgozása.</em></p>
+
+                    <div class="wiki-figure">
+                        <a href="zh_1._feladat_valodi_b_csoport.png" target="_blank" title="Kattints a nagyításhoz">
+                            <img src="zh_1._feladat_valodi_b_csoport.png" alt="4. példafeladat" onerror="this.parentElement.parentElement.style.display='none'">
+                        </a>
+                        <div class="wiki-caption">4.1. ábra (nagyítás kattintással)</div>
+                    </div>
+
+                    <h3 class="sub-heading">1(a) Állapottér-modell felírása</h3>
+                    <p>A második deriváltak (\(\ddot{z}_1, \ddot{z}_2\)) kifejezése és rendezése az állapotvektor \(\mathbf{x} = [z_1, \dot{z}_1, z_2, \dot{z}_2]^T\) és a bemenet \(u = a\) szerint:</p>
+                    <div class="math-box">
+                        $$\ddot{z}_1 = -\frac{k_1 + k_2}{m_1} z_1 - \frac{b_1 + b_2}{m_1} \dot{z}_1 + \frac{k_2}{m_1} z_2 + \frac{b_2}{m_1} \dot{z}_2 - u$$
+                        $$\ddot{z}_2 = \frac{k_2}{m_2} z_1 + \frac{b_2}{m_2} \dot{z}_1 - \frac{k_2}{m_2} z_2 - \frac{b_2}{m_2} \dot{z}_2 - u$$
+                    </div>
+                    <p>Kimeneti egyenlet rendezése (\(\ddot{z}_2\) behelyettesítésével a \(-u + u\) tagok kiesnek):</p>
+                    <div class="math-box">
+                        $$y = \ddot{z}_2 + u = \frac{k_2}{m_2} z_1 + \frac{b_2}{m_2} \dot{z}_1 - \frac{k_2}{m_2} z_2 - \frac{b_2}{m_2} \dot{z}_2 + 0 \cdot u$$
+                    </div>
+                    <p>A keresett \(\mathbf{A}, \mathbf{B}, \mathbf{C}, \mathbf{D}\) mátrixok (\(\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}u\), \(y = \mathbf{C}\mathbf{x} + \mathbf{D}u\)):</p>
+                    <div class="math-box">
+                        $$\mathbf{A} = \begin{bmatrix} 0 & 1 & 0 & 0 \\ -\frac{k_1 + k_2}{m_1} & -\frac{b_1 + b_2}{m_1} & \frac{k_2}{m_1} & \frac{b_2}{m_1} \\ 0 & 0 & 0 & 1 \\ \frac{k_2}{m_2} & \frac{b_2}{m_2} & -\frac{k_2}{m_2} & -\frac{b_2}{m_2} \end{bmatrix}, \qquad \mathbf{B} = \begin{bmatrix} 0 \\ -1 \\ 0 \\ -1 \end{bmatrix}$$
+                        $$\mathbf{C} = \begin{bmatrix} \frac{k_2}{m_2} & \frac{b_2}{m_2} & -\frac{k_2}{m_2} & -\frac{b_2}{m_2} \end{bmatrix}, \qquad \mathbf{D} = 0$$
+                    </div>
+
+                    <h3 class="sub-heading">1(b)–1(d) MATLAB megvalósítás</h3>
+                    <div class="matlab-box">
+                        <div class="matlab-box-header">
+                            <span>MATLAB script</span>
+                            <button class="copy-btn" onclick="copyCodeOnly('matlab-4', this)">Másolás</button>
+                        </div>
+                        <pre><code id="matlab-4" class="language-matlab">clear; clc; close all;              % Munkaterület, parancsablak és nyitott ábrák törlése
+
+%% 1(b) feladat: Paraméterek, state-space (ss) objektum, Bode és csúcsértékek
+m1 = 1000;                          % Vezetőfülke tömege [kg]
+m2 = 100;                           % Vezetőülés + vezető tömege [kg]
+k1 = 42016;                         % Fülke rugómerevsége [N/m]
+k2 = 14090;                         % Ülés rugómerevsége [N/m]
+b1 = 2279;                          % Fülke csillapítási tényezője [Ns/m]
+b2 = 702;                           % Ülés csillapítási tényezője [Ns/m]
+
+% Állapottér-mátrixok összeállítása az állapotvektor x = [z1; dz1; z2; dz2] sorrendjében:
+A = [0,              1,              0,         0;
+     -(k1 + k2)/m1,  -(b1 + b2)/m1,  k2/m1,     b2/m1;
+     0,              0,              0,         1;
+     k2/m2,          b2/m2,          -k2/m2,    -b2/m2];
+
+B = [0; -1; 0; -1];                 % Bemeneti oszlopvektor (u = a alvázgyorsulás)
+C = [k2/m2, b2/m2, -k2/m2, -b2/m2]; % Kimeneti sorvektor (y = dd_z2 + a vezető gyorsulása)
+D = 0;                              % Előrecsatolási tag (a -u + u miatt 0)
+
+sys = ss(A, B, C, D)                % Állapottér (State-Space) modell objektum létrehozása
+
+figure;                             % Új grafikus ablak a Bode-diagramnak
+bode(sys);                          % Bode-diagram kirajzolása
+grid on;                            % Rácsvonalak bekapcsolása
+title('A rendszer Bode-diagramja'); % Ábra címe
+
+% Legnagyobb válaszamplitúdóhoz tartozó körfrekvencia és gyorsulás keresése
+[mag, phase, w] = bode(sys);        % Amplitúdó, fázis és frekvenciavektor lekérése
+mag = squeeze(mag);                 % 3D tömb egydimenziós vektorrá alakítása
+[max_erosites, idx] = max(mag);     % Legnagyobb erősítés értékének és helyének megkeresése
+
+w_max = w(idx)                      % Legnagyobb amplitúdóhoz tartozó körfrekvencia [rad/s]
+max_erosites                        % Maximális amplitúdó-erősítés: |W(j*w_max)| [-]
+y_max = max_erosites * 2            % Vezető legnagyobb gyorsulasa U0 = 2 m/s^2 esetén [m/s^2]
+
+%% 1(c) feladat: Pólusok és zérusok meghatározása
+p = pole(sys)                       % Rendszer pólusai (A mátrix sajátértékei)
+z = zero(sys)                       % Rendszer átviteli zérusai
+
+%% 1(d) feladat: Ugrás- és impulzusválasz ábrázolása
+figure;                             % Új ablak az ugrásválasznak
+step(sys);                          % Egységugrás-válasz kirajzolása
+grid on;                            % Rácsvonalak bekapcsolása
+title('A rendszer ugrásválasza');   % Ábra címe
+
+figure;                             % Új ablak az impulzusválasznak
+impulse(sys);                       % Impulzusválasz kirajzolása
+grid on;                            % Rácsvonalak bekapcsolása
+title('A rendszer impulzusválasza'); % Ábra címe</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">1(b)–1(c) Frekvenciajellemzők, pólusok, zérusok és tranziens függvény</h3>
+                    <div class="math-box">
+                        <ul>
+                            <li><strong>Legnagyobb válaszamplitúdóhoz tartozó körfrekvencia:</strong> \(\omega_{\text{max}} \approx 6{,}01\text{ rad/s}\)</li>
+                            <li><strong>A vezető legnagyobb állandósult gyorsulása (\(U_0 = 2\text{ m/s}^2\) esetén):</strong> \(y_{\text{max}} = |W(j\omega_{\text{max}})| \cdot U_0 \approx 4{,}06 \cdot 2 \approx 8{,}12\text{ m/s}^2\)</li>
+                            <li><strong>Pólusok:</strong> \(p_{1,2} = -1 \pm 6j\) és \(p_{3,4} = -4 \pm 12j\)</li>
+                            <li><strong>Zérusok:</strong> \(z_1 \approx -18{,}44\) és \(z_2 \approx -20{,}07\)</li>
+                            <li><strong>Stabilitás:</strong> A rendszer <strong>aszimptotikusan stabilis</strong> (és BIBO-stabilis), mert mind a négy pólusa szigorúan a bal oldali komplex félsíkon helyezkedik el (\(\text{Re}(p_{1,2}) = -1 &lt; 0\) és \(\text{Re}(p_{3,4}) = -4 &lt; 0\)).</li>
+                        </ul>
+                        <p><strong>Tranziens függvény általános valós alakja:</strong></p>
+                        $$y_{\text{tr}}(t) = e^{-t}\big(c_1 \cos(6t) + c_2 \sin(6t)\big) + e^{-4t}\big(c_3 \cos(12t) + c_4 \sin(12t)\big) \qquad (c_1 \dots c_4 \in \mathbb{R})$$
+                    </div>
+
                 </div>
             </div>
 
