@@ -338,7 +338,12 @@
                     </li>
                 </ul>
             </li>
-            <li><a href="#sec-6-4">6.4. Lineáris időben változó rendszerek állapottér egyenletei</a></li>
+            <li><a href="#sec-6-4">6.4. Ráfutófékes utánfutó Simulink szimulációja</a>
+                <ul>
+                    <li><a href="#sec-6-4-1">6.4.1. Mozgásegyenletek rendezése és Simulink blokkok</a></li>
+                    <li><a href="#sec-6-4-2">6.4.2. MATLAB Function kód, blokkbeállítások és bekötés</a></li>
+                </ul>
+            </li>
             <li><a href="#sec-6-5">6.5. Lineáris változó paraméterű rendszerek állapottér egyenletei</a></li>
         </ul>
     </div>
@@ -726,13 +731,116 @@ end</code></pre>
     </ol>
 
     <!-- ===================================================================== -->
-    <!-- 6.4–6.5. TOVÁBBI FEJEZETEK -->
+    <!-- 6.4. RÁFUTÓFÉKES UTÁNFUTÓ (ZH 2. FELADAT B-CSOPORT) -->
     <!-- ===================================================================== -->
-    <h2 class="section-title" id="sec-6-4">6.4. Lineáris időben változó rendszerek állapottér egyenletei</h2>
-    <p>
-        Időben változó paraméterű rendszerek esetén a rendszermátrixok az idő függvényei: \(\dot{\mathbf{x}}(t) = \mathbf{A}(t)\mathbf{x}(t) + \mathbf{B}(t)\mathbf{u}(t)\).
-    </p>
+    <h2 class="section-title" id="sec-6-4">6.4. Ráfutófékes utánfutó Simulink szimulációja</h2>
 
+    <div class="mogi-figure">
+        <a href="zh_2._feladat_valodi_b_csoport.png" target="_blank" title="Kattints a nagyításhoz">
+            <img src="zh_2._feladat_valodi_b_csoport.png" alt="Ráfutófékes utánfutó modellje" onerror="this.parentElement.parentElement.style.display='none'">
+        </a>
+        <div class="mogi-caption">6-3. ábra (nagyítás kattintással)</div>
+    </div>
+
+    <h3 class="subsection-title" id="sec-6-4-1">6.4.1. Mozgásegyenletek rendezése és Simulink blokkok</h3>
+
+    <p>Mivel mindhárom egyenlet elsőrendű, az integrátorok bemenetére az első deriváltakat (\(\dot{v}_1, \dot{v}_2, \dot{d}\)) fejezzük ki:</p>
+    <div class="equation-row">
+        <div class="equation-math">$$\begin{aligned} \dot{v}_1 &= \frac{1}{m_1}\left(-F_{f1} + F_c - F_{\text{air}}\right) \\ \dot{v}_2 &= \frac{1}{m_2}\left(-F_c - F_{f2}\right) \\ \dot{d} &= v_1 - v_2 \end{aligned}$$</div>
+        <div class="equation-num">(6.16)</div>
+    </div>
+
+    <p>A segéderők összefüggései:</p>
+    <div class="equation-row">
+        <div class="equation-math">$$F_c = k(d_0 - d) - c\dot{d}, \qquad F_{\text{air}} = \beta v_1^2, \qquad F_{f2} = \begin{cases} F_{\max} & \text{ha } d &lt; s_0 \\ 0 & \text{egyébként} \end{cases}$$</div>
+        <div class="equation-num">(6.17)</div>
+    </div>
+
+    <div class="italic-sub">Szükséges Simulink blokkok (17 db)</div>
+    <ul>
+        <li><strong>1 db MATLAB Function</strong> (<code>fcn_modell</code>): a három állapotderivált (\(\dot{v}_1, \dot{v}_2, \dot{d}\)) és az \(F_{f2}\) fékerő számításához</li>
+        <li><strong>4 db Integrator</strong>: \(v_1\), \(v_2\), \(d\) állapotokhoz és a \(W\) fékmunkához</li>
+        <li><strong>1 db Step + 1 db Rate Limiter</strong>: az autó \(F_{f1}\) fékerejének előállításához</li>
+        <li><strong>1 db Compare To Zero + 1 db Stop Simulation</strong>: automatikus megálláshoz \(v_1 = 0\)-nál</li>
+        <li><strong>1 db Product + 1 db Math Function (<code>square</code>) + 1 db Gain</strong>: a \(W\) fékmunka és az \(E_k\) mozgási energia számításához</li>
+        <li><strong>1 db Mux + 4 db Scope</strong>: a kért grafikonokhoz</li>
+    </ul>
+
+    <h3 class="subsection-title" id="sec-6-4-2">6.4.2. MATLAB Function kód, blokkbeállítások és bekötés</h3>
+
+    <p><strong>A) MATLAB Function kódja (<code>fcn_modell</code>):</strong></p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Ráfutófékes utánfutó MATLAB Function (fcn_modell)</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-5', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-5" class="language-matlab">function [dv1, dv2, dd, Ff2] = fcn(Ff1, v1, v2, d)
+    % Rögzített paraméterek
+    m1 = 1500; m2 = 750;      % jármű és utánfutó tömege [kg]
+    k  = 2e4;  c  = 3e3;      % vonófej rugómerevsége [N/m] és csillapítása [Ns/m]
+    d0 = 1;    s0 = 0.95;     % alaphelyzeti távolság és fékezési küszöb [m]
+    Fmax = 1500; beta = 1;    % max. utánfutó-fékerő [N] és légellenállási tényező [kg/m]
+
+    % Segéderők és sebességkülönbség
+    dd   = v1 - v2;
+    Fc   = k * (d0 - d) - c * dd;
+    Fair = beta * v1^2;
+
+    % Utánfutó fékereje (ha d < s0, befog a fék)
+    if d < s0
+        Ff2 = Fmax;
+    else
+        Ff2 = 0;
+    end
+
+    % Állapotderiváltak kiszámítása
+    dv1 = (-Ff1 + Fc - Fair) / m1;
+    dv2 = (-Fc - Ff2) / m2;
+end</code></pre>
+    </div>
+    <p><em>(Mentés után bal oldalon megjelenik a 4 bemenet: <code>Ff1</code>, <code>v1</code>, <code>v2</code>, <code>d</code>, jobb oldalon a 4 kimenet: <code>dv1</code>, <code>dv2</code>, <code>dd</code>, <code>Ff2</code>.)</em></p>
+
+    <p><strong>B) Többi blokk paraméterei:</strong></p>
+    <ul>
+        <li><strong>Integrator kezdeti értékek (<em>Initial condition</em>):</strong> <code>v1 = 25</code>, <code>v2 = 22</code>, <code>d = 1</code>, <code>W (fékmunka) = 0</code></li>
+        <li><strong>Step (\(F_{f1}\)-hez):</strong> <code>Step time = 5</code>, <code>Initial value = 0</code>, <code>Final value = 0</code> a (b) feladathoz, majd <code>8000</code> a (c)–(d) feladathoz</li>
+        <li><strong>Rate Limiter (\(F_{f1}\)-hez):</strong> <code>Rising slew rate = 16000</code>, <code>Falling slew rate = -16000</code></li>
+        <li><strong>Compare To Zero:</strong> <code>Operator = &lt;=</code></li>
+        <li><strong>Math Function és Gain (\(E_k = \frac{1}{2}m_2 v_2^2\)-hez):</strong> <code>Function = square</code>, <code>Gain = 0.5*750</code></li>
+    </ul>
+
+    <div class="italic-sub">Bekötés és szimuláció</div>
+    <p><em>(Meglévő vezetékből új ágat jobb egérgombbal vagy Ctrl + bal egérgombbal tudsz leágaztatni.)</em></p>
+    <ol>
+        <li><strong>Bemenet:</strong> <code>Step</code> \(\rightarrow\) <code>Rate Limiter</code> \(\rightarrow\) <code>fcn_modell (Ff1)</code>.</li>
+        <li><strong>Integrátorláncok és visszacsatolás:</strong>
+            <ul>
+                <li><code>dv1</code> \(\rightarrow\) <code>v1</code> integrátor \(\rightarrow\) vissza az <code>fcn_modell</code> <code>v1</code> bemenetére.</li>
+                <li><code>dv2</code> \(\rightarrow\) <code>v2</code> integrátor \(\rightarrow\) vissza az <code>fcn_modell</code> <code>v2</code> bemenetére.</li>
+                <li><code>dd</code> \(\rightarrow\) <code>d</code> integrátor \(\rightarrow\) vissza az <code>fcn_modell</code> <code>d</code> bemenetére.</li>
+            </ul>
+        </li>
+        <li><strong>Grafikonok és leállítás:</strong>
+            <ul>
+                <li>Közös sebességgrafikon: <code>v1</code> és <code>v2</code> \(\rightarrow\) <em>Mux</em> \(\rightarrow\) 1. <em>Scope</em>.</li>
+                <li>Távolság: <code>d</code> \(\rightarrow\) 2. <em>Scope</em>.</li>
+                <li>Leállítás \(v_1 = 0\)-nál: <code>v1</code> \(\rightarrow\) <em>Compare To Zero (<code>&lt;=</code>)</em> \(\rightarrow\) <em>Stop Simulation</em>.</li>
+                <li>Fékmunka (\(W = \int F_{f2} v_2\,\mathrm{d}t\)): <code>Ff2</code> (az <code>fcn_modell</code> 4. kimenete) és <code>v2</code> \(\rightarrow\) <em>Product</em> \(\rightarrow\) <code>W</code> integrátor \(\rightarrow\) 3. <em>Scope</em>.</li>
+                <li>Utánfutó mozgási energiája (\(E_k\)): <code>v2</code> \(\rightarrow\) <em>Math Function (<code>square</code>)</em> \(\rightarrow\) <em>Gain (<code>0.5*750</code>)</em> \(\rightarrow\) 4. <em>Scope</em>.</li>
+            </ul>
+        </li>
+        <li><strong>Solver és futtatás:</strong>
+            <ul>
+                <li><em>Model Settings (Ctrl + E) \(\rightarrow\) Solver:</em> <code>Max step size = 0.001</code> (hogy pontosan elkapja a \(d = 0{,}95\text{ m}\) és \(v_1 = 0\) pontokat).</li>
+                <li><strong>(b) feladat:</strong> <code>Step végérték = 0</code>, <code>Stop Time = 5</code> \(\rightarrow\) <em>Run</em>.</li>
+                <li><strong>(c)–(d) feladat:</strong> <code>Step végérték = 8000</code>, <code>Stop Time = 20</code> \(\rightarrow\) <em>Run</em> (a <em>Stop Simulation</em> megállítja \(v_1 = 0\)-nál, \(t \approx 10{,}8\text{ s}\)-nél). Az utánfutó akkor kezd fékezni, amikor a 2. <em>Scope</em>-on a \(d\) görbe először \(0{,}95\text{ m}\) alá esik (\(t \approx 5{,}36\text{ s}\)-nál).</li>
+            </ul>
+        </li>
+    </ol>
+
+    <!-- ===================================================================== -->
+    <!-- 6.5. TOVÁBBI FEJEZET -->
+    <!-- ===================================================================== -->
     <h2 class="section-title" id="sec-6-5">6.5. Lineáris változó paraméterű rendszerek állapottér egyenletei</h2>
     <p>
         LPV (Linear Parameter-Varying) rendszerek esetén az állapotmátrixok egy mérhető ütemező paramétervektor (\(\boldsymbol{\rho}(t)\)) függvényében változnak.
