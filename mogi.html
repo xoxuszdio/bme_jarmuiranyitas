@@ -318,10 +318,10 @@
                     </li>
                 </ul>
             </li>
-            <li><a href="#sec-6-3">6.3. SISO rendszerek állapotirányítása</a>
+            <li><a href="#sec-6-3">6.3. Egyszerűsített vertikális járműmodell Simulink szimulációja</a>
                 <ul>
-                    <li><a href="#sec-6-3-1">6.3.1. Állapotvisszacsatolás kanonikus alakban</a></li>
-                    <li><a href="#sec-6-3-2">6.3.2. SISO rendszerek irányíthatósági kanonikus alakja</a></li>
+                    <li><a href="#sec-6-3-1">6.3.1. Mozgásegyenlet rendezése és Simulink blokkok</a></li>
+                    <li><a href="#sec-6-3-2">6.3.2. MATLAB Function kód, blokkbeállítások és bekötés</a></li>
                     <li><a href="#sec-6-3-3">6.3.3. Pólus áthelyezés irányíthatósági kanonikus alak esetén</a></li>
                     <li><a href="#sec-6-3-4">6.3.4. Pólus áthelyezés általános alakú LTI SISO rendszer esetén (Ackermann formula)</a></li>
                     <li><a href="#sec-6-3-5">6.3.5. Megfigyelhetőségi kanonikus alak és a megfigyelőre alapozott állapotvisszacsatolás</a></li>
@@ -636,13 +636,98 @@ end</code></pre>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 6.3–6.5. TOVÁBBI FEJEZETEK -->
+    <!-- 6.3. EGYSZERŰSÍTETT VERTIKÁLIS JÁRMŰMODELL (ZH 2. FELADAT A-CSOPORT) -->
     <!-- ===================================================================== -->
-    <h2 class="section-title" id="sec-6-3">6.3. SISO rendszerek állapotirányítása</h2>
-    <p>
-        Egybemenetű-egykimenetű (SISO) lineáris időinvariáns rendszerek pólusáthelyezése Ackermann-formulával (\(\mathbf{K} = \mathbf{e}_n^T \mathbf{M}_i^{-1} \varphi_z(\mathbf{A})\)) vagy MATLAB-ban az <code>acker(A, B, P)</code>, illetve <code>place(A, B, P)</code> függvénnyel számítható.
-    </p>
+    <h2 class="section-title" id="sec-6-3">6.3. Egyszerűsített vertikális járműmodell Simulink szimulációja</h2>
 
+    <div class="mogi-figure">
+        <a href="zh_2._feladat_valodi_a_csoport.png" target="_blank" title="Kattints a nagyításhoz">
+            <img src="zh_2._feladat_valodi_a_csoport.png" alt="Egyszerűsített vertikális járműmodell" onerror="this.parentElement.parentElement.style.display='none'">
+        </a>
+        <div class="mogi-caption">6-2. ábra (nagyítás kattintással)</div>
+    </div>
+
+    <h3 class="subsection-title" id="sec-6-3-1">6.3.1. Mozgásegyenlet rendezése és Simulink blokkok</h3>
+
+    <p>Behelyettesítve a gravitációs (\(F_g = m g\)) és a légellenállási (\(F_{\text{air}} = -\beta \dot{y}^2 \operatorname{sign}(\dot{y})\)) erőt a mozgásegyenletbe, majd elosztva \(m\)-mel \(\ddot{y}\)-ra rendezve:</p>
+    <div class="equation-row">
+        <div class="equation-math">$$m \ddot{y} = -2 k y - b(t) \dot{y} - m g - \beta \dot{y}^2 \operatorname{sign}(\dot{y}) + F_v(t) \qquad \Big/ : m$$</div>
+        <div class="equation-num">(6.14)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$\ddot{y} = \frac{1}{m} \left( -2 k y - b(t) \dot{y} - m g - \beta \dot{y}^2 \operatorname{sign}(\dot{y}) + F_v(t) \right)$$</div>
+        <div class="equation-num">(6.15)</div>
+    </div>
+
+    <div class="italic-sub">Szükséges Simulink blokkok (16 db)</div>
+    <ul>
+        <li><strong>1 db MATLAB Function</strong> (<code>fcn_modell</code>): a gyorsulás (\(\ddot{y}\)) számításához</li>
+        <li><strong>3 db Integrator</strong>: \(\dot{y}\), \(y\) és a lengéskényelmi mutató (\(L\)) integrálásához</li>
+        <li><strong>3 db Step + 1 db Sum (<code>++</code>)</strong>: az \(F_v(t)\) terhelés és a \(b(t)\) csillapítás előállításához</li>
+        <li><strong>2 db Math Function (<code>square</code>) + 2 db Gain</strong>: az \(L\) és az \(E_k\) számításához</li>
+        <li><strong>4 db Scope</strong>: az \(y\), \(\dot{y}\), \(L\) és \(E_k\) külön grafikonon történő megjelenítéséhez</li>
+    </ul>
+
+    <h3 class="subsection-title" id="sec-6-3-2">6.3.2. MATLAB Function kód, blokkbeállítások és bekötés</h3>
+
+    <p><strong>A) MATLAB Function kódja (<code>fcn_modell</code>):</strong></p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Vertikális járműmodell MATLAB Function (fcn_modell)</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-4', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-4" class="language-matlab">function ddy = fcn(Fv, b, y, dy)
+    % Rögzített paraméterek
+    m    = 800;     % tömeg [kg]
+    k    = 1e4;     % rugómerevség [N/m]
+    beta = 5000;    % légellenállási tényező [kg/m]
+    g    = 9.81;    % gravitációs gyorsulás [m/s^2]
+
+    % Segéderők (a sign(dy) miatt a légellenállás mindig fékez)
+    Fair = -beta * dy^2 * sign(dy);
+    Fg   = m * g;
+
+    % Gyorsulás kiszámítása a mozgásegyenletből
+    ddy = (-2 * k * y - b * dy - Fg + Fair + Fv) / m;
+end</code></pre>
+    </div>
+    <p><em>(Mentés után bal oldalon megjelenik a 4 bemenet: <code>Fv</code>, <code>b</code>, <code>y</code>, <code>dy</code>, jobb oldalon a kimenet: <code>ddy</code>.)</em></p>
+
+    <p><strong>B) Többi blokk paraméterei:</strong></p>
+    <ul>
+        <li><strong>Step (<code>fv_be</code>):</strong> <code>Step time = 5</code>, <code>Initial value = 0</code>, <code>Final value = -3000</code></li>
+        <li><strong>Step (<code>fv_ki</code>):</strong> <code>Step time = 7</code>, <code>Initial value = 0</code>, <code>Final value = 3000</code> (a <em>Sum</em> blokk összegzi a kettőt, így \(5\text{–}7\text{ s}\) között \(-3000\text{ N}\), egyébként \(0\text{ N}\) hat)</li>
+        <li><strong>Step (<code>b</code>):</strong> <code>Step time = 6</code>, <code>Initial value = 3500</code>, <code>Final value = 3500</code> a (b) feladathoz, majd <code>0.01</code> a (c)–(d) feladathoz</li>
+        <li><strong>Integrator kezdeti értékek (<em>Initial condition</em>):</strong> <code>dy = 0.1</code>, <code>y = 0</code>, <code>L = 0</code></li>
+        <li><strong>Lengéskényelmi mutató (\(L = -\frac{1}{T_{\text{sim}}} \int \ddot{y}^2\,\mathrm{d}t\)):</strong> <em>Math Function (<code>square</code>)</em> \(\rightarrow\) <em>Gain (<code>-1/10</code>)</em></li>
+        <li><strong>Mozgási energia (\(E_k = \frac{1}{2} m \dot{y}^2\)):</strong> <em>Math Function (<code>square</code>)</em> \(\rightarrow\) <em>Gain (<code>0.5*800</code>)</em></li>
+    </ul>
+
+    <div class="italic-sub">Bekötés és szimuláció</div>
+    <p><em>(Meglévő vezetékből új ágat jobb egérgombbal vagy Ctrl + bal egérgombbal tudsz leágaztatni.)</em></p>
+    <ol>
+        <li><strong>Bemenetek:</strong> <code>fv_be</code> és <code>fv_ki</code> \(\rightarrow\) <em>Sum</em> \(\rightarrow\) <code>fcn_modell (Fv)</code>; <code>b (Step)</code> \(\rightarrow\) <code>fcn_modell (b)</code>.</li>
+        <li><strong>Fő lánc és visszacsatolás:</strong> <code>ddy</code> \(\rightarrow\) <code>dy</code> integrátor \(\rightarrow\) <code>y</code> integrátor, majd mindkettő visszakötve az <code>fcn_modell</code> <code>y</code> és <code>dy</code> bemenetére.</li>
+        <li><strong>Grafikonok (Scope):</strong>
+            <ul>
+                <li><code>y</code> \(\rightarrow\) 1. <em>Scope</em></li>
+                <li><code>dy</code> \(\rightarrow\) 2. <em>Scope</em></li>
+                <li><code>ddy</code> \(\rightarrow\) <code>square</code> \(\rightarrow\) <code>Gain (-1/10)</code> \(\rightarrow\) <code>L</code> integrátor \(\rightarrow\) 3. <em>Scope</em></li>
+                <li><code>dy</code> \(\rightarrow\) <code>square</code> \(\rightarrow\) <code>Gain (0.5*800)</code> \(\rightarrow\) 4. <em>Scope</em></li>
+            </ul>
+        </li>
+        <li><strong>Solver és futtatás:</strong>
+            <ul>
+                <li>Felső eszköztáron <code>Stop Time = 10</code>.</li>
+                <li><em>Model Settings (Ctrl + E) \(\rightarrow\) Solver:</em> <code>Type = Fixed-step</code>, <code>Fixed-step size = 0.001</code>.</li>
+                <li>Futtatás (<em>Run</em>) először <code>b</code> végérték <code>3500</code>-zal ((b) feladat), majd <code>0.01</code>-re átírva ((c) és (d) feladat).</li>
+            </ul>
+        </li>
+    </ol>
+
+    <!-- ===================================================================== -->
+    <!-- 6.4–6.5. TOVÁBBI FEJEZETEK -->
+    <!-- ===================================================================== -->
     <h2 class="section-title" id="sec-6-4">6.4. Lineáris időben változó rendszerek állapottér egyenletei</h2>
     <p>
         Időben változó paraméterű rendszerek esetén a rendszermátrixok az idő függvényei: \(\dot{\mathbf{x}}(t) = \mathbf{A}(t)\mathbf{x}(t) + \mathbf{B}(t)\mathbf{u}(t)\).
