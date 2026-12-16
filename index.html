@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Szabályozástechnika - Folytonosidejű állapotteres szabályozók tervezése – VIK Wiki</title>
-    <link rel="icon" type="image/png" href="Képernyőfelvétel (957).png">
+    <title>Járműirányítás I. – 1-es típusfeladatok – VIK Wiki</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Matekos képletek megjelenítéséhez (MathJax) -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <!-- Kódok színezéséhez (Highlight.js) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
@@ -28,7 +31,7 @@
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
             color: #202122;
             background-color: #ffffff;
         }
@@ -180,7 +183,7 @@
         /* Tartalomjegyzék doboz (összecsukható) */
         .toc-box {
             display: inline-block;
-            min-width: 310px;
+            min-width: 340px;
             background-color: var(--bg-box);
             border: 1px solid var(--border-light);
             padding: 12px 18px;
@@ -223,16 +226,25 @@
             font-weight: normal;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 3px;
-            margin-top: 32px;
+            margin-top: 36px;
             margin-bottom: 14px;
             color: #000000;
+        }
+        h3.sub-heading {
+            font-size: 15px;
+            font-weight: bold;
+            color: #003366;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #dcdfe4;
+            padding-bottom: 3px;
         }
 
         /* Blokk tároló – tetején a teljes blokkot másoló gombbal */
         .code-block-wrapper {
             border: 1px solid #dcdfe4;
             background-color: var(--bg-box);
-            margin: 16px 0 24px 0;
+            margin: 16px 0 28px 0;
         }
         .code-block-topbar {
             display: flex;
@@ -240,16 +252,18 @@
             align-items: center;
             background-color: #eef1f5;
             border-bottom: 1px solid #dcdfe4;
-            padding: 5px 12px;
-            font-size: 12px;
-            color: #54595d;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #202122;
         }
         .copy-btn {
             background-color: #ffffff;
             border: 1px solid var(--border-color);
             color: #202122;
-            padding: 2px 10px;
+            padding: 3px 12px;
             font-size: 12px;
+            font-weight: bold;
             cursor: pointer;
             border-radius: 2px;
         }
@@ -258,28 +272,50 @@
             color: var(--wiki-blue);
         }
         .code-block-content {
-            padding: 12px 16px;
-            background-color: var(--bg-box);
+            padding: 16px 20px;
+            background-color: #ffffff;
         }
         .code-block-content pre {
-            margin: 0;
-            background: transparent !important;
+            margin: 10px 0;
+            padding: 12px 14px;
+            background: var(--bg-box) !important;
+            border: 1px solid #eaecf0;
             overflow-x: auto;
         }
         code {
             font-family: Consolas, "Courier New", monospace;
-            font-size: 13.5px;
-            line-height: 1.5;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        /* Képlet és megjegyzés dobozok */
+        .math-box {
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--wiki-accent);
+            padding: 8px 14px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .simulink-list {
+            background-color: #f8f9fa;
+            border: 1px solid #eaecf0;
+            padding: 12px 18px 12px 32px;
+            margin: 10px 0;
+        }
+        .simulink-list li {
+            margin-bottom: 6px;
         }
 
         /* Ábra megjelenítés */
         .wiki-figure {
             text-align: center;
-            margin: 20px 0;
+            margin: 14px 0 20px 0;
         }
         .wiki-figure img {
-            max-width: 100%;
+            max-width: 650px;
+            width: 100%;
             height: auto;
+            border: 1px solid #eaecf0;
         }
         .wiki-caption {
             font-size: 13px;
@@ -321,26 +357,20 @@
                 <ul>
                     <li><a href="index.html">1-es típus (VIK Wiki)</a></li>
                     <li><a href="mogi.html">2-es típus (MOGI)</a></li>
-                    <li><a href="#sec-1">Simulink modellek</a></li>
-                    <li><a href="#sec-2">Lengőrendszer leírása</a></li>
-                    <li><a href="#sec-3">Állapotvisszacsatolás</a></li>
+                    <li><a href="#feladat-1">1. gyakorló feladat</a></li>
+                    <li><a href="#feladat-2">2. gyakorló feladat</a></li>
+                    <li><a href="#feladat-3">3. gyakorló feladat</a></li>
+                    <li><a href="#feladat-4">4. gyakorló feladat</a></li>
                 </ul>
             </div>
 
             <div class="nav-box">
                 <h3>Egyetem</h3>
                 <ul>
-                    <li><a href="index.html">Info BSc</a></li>
-                    <li><a href="index.html">Villany BSc</a></li>
-                    <li><a href="index.html">Üzinfo BProf</a></li>
-                    <li><a href="index.html">iMSc</a></li>
-                    <li><a href="index.html">Info MSc</a></li>
-                    <li><a href="index.html">Villany MSc</a></li>
-                    <li><a href="index.html">Eümérnök MSc</a></li>
-                    <li><a href="index.html">Gazdinfo MSc</a></li>
-                    <li><a href="index.html">Doktori képzés</a></li>
-                    <li><a href="index.html">Kötválok</a></li>
-                    <li><a href="index.html">Szabválok</a></li>
+                    <li><a href="index.html">Járműmérnöki BSc</a></li>
+                    <li><a href="index.html">Mechatronika spec.</a></li>
+                    <li><a href="index.html">Járműirányítás I.</a></li>
+                    <li><a href="mogi.html">Állapottér tervezés</a></li>
                 </ul>
             </div>
 
@@ -357,22 +387,22 @@
 
         <!-- Középső szócikk tartalom -->
         <main class="main-content">
-            <h1 class="page-title">Szabályozástechnika - Folytonosidejű állapotteres szabályozók tervezése</h1>
+            <h1 class="page-title">Járműirányítás I. – 1-es típusfeladatok (Átviteli függvény, Pólus-zérus, Simulink)</h1>
             <div class="subtitle">A VIK Wikiből</div>
 
             <div class="wiki-tabs">
                 <div class="tab-group">
-                    <a href="index.html" class="tab active">📄 Szócikk</a>
+                    <a href="index.html" class="tab active">📄 Szócikk (1-es típus)</a>
                     <a href="mogi.html" class="tab">💬 2-es típusú anyag (MOGI)</a>
                 </div>
                 <div class="tab-group">
-                    <a href="#sec-1" class="tab">[ ] Lapforrás</a>
+                    <a href="#feladat-1" class="tab">[ ] Lapforrás</a>
                     <a href="#toc" class="tab">🕒 Laptörténet</a>
                 </div>
             </div>
 
             <div class="back-link">
-                <a href="index.html">← Vissza az előző oldalra – <strong>Szabályozástechnika</strong></a>
+                <a href="index.html">← Vissza az előző oldalra – <strong>Járműirányítás I.</strong></a>
             </div>
 
             <!-- Tartalomjegyzék doboz -->
@@ -382,132 +412,155 @@
                     <button class="toc-toggle" onclick="toggleToc(this)">elrejtés</button>
                 </div>
                 <ul class="toc-list" id="tocList">
-                    <li><a href="#sec-1"><span class="toc-num">1</span> Simulink modellek</a></li>
-                    <li><a href="#sec-2"><span class="toc-num">2</span> A mechanikai lengőrendszer leírása</a></li>
-                    <li><a href="#sec-3"><span class="toc-num">3</span> Állapotvisszacsatolás tervezése</a></li>
-                    <li><a href="#sec-4"><span class="toc-num">4</span> Alapjel miatti korrekció</a></li>
-                    <li><a href="#sec-5"><span class="toc-num">5</span> A beavatkozó jel kezdeti és végértékének számítása</a></li>
-                    <li><a href="#sec-6"><span class="toc-num">6</span> Állapotmegfigyelő tervezése</a></li>
-                    <li><a href="#sec-7"><span class="toc-num">7</span> Terhelésbecslő tervezése</a></li>
-                    <li><a href="#sec-8"><span class="toc-num">8</span> Integráló szabályozás tervezése</a></li>
+                    <li><a href="#feladat-1"><span class="toc-num">1</span> 1. gyakorló feladat – Kéttömegű lengőrendszer (m₁, m₂, k, b)</a></li>
+                    <li><a href="#feladat-2"><span class="toc-num">2</span> 2. gyakorló feladat – (következő 1-es típus)</a></li>
+                    <li><a href="#feladat-3"><span class="toc-num">3</span> 3. gyakorló feladat – (következő 1-es típus)</a></li>
+                    <li><a href="#feladat-4"><span class="toc-num">4</span> 4. gyakorló feladat – (következő 1-es típus)</a></li>
                 </ul>
             </div>
 
-            <!-- 1. SZEKCIÓ -->
-            <h2 class="section-heading" id="sec-1">Simulink modellek</h2>
-            <p><a href="#sec-1">Simulink modellek</a></p>
-            <ol>
-                <li>Töltsd le!</li>
-                <li>Csomagold ki!</li>
-                <li>Másold be a Matlab aktuális munkakönyvtárába!</li>
-            </ol>
+            <!-- ===================================================================== -->
+            <!-- 1. GYAKORLÓ FELADAT BLOKK -->
+            <!-- ===================================================================== -->
+            <h2 class="section-heading" id="feladat-1">1. gyakorló feladat – Kéttömegű mechanikai lengőrendszer</h2>
 
-            <!-- 2. SZEKCIÓ -->
-            <h2 class="section-heading" id="sec-2">A mechanikai lengőrendszer leírása</h2>
-
-            <!-- Blokk 1 -->
             <div class="code-block-wrapper searchable">
                 <div class="code-block-topbar">
-                    <span>MATLAB blokk – Rendszer definíció</span>
+                    <span>1. gyakorló feladat – Teljes kidolgozás (Papíros levezetés + Kommentezett MATLAB + Simulink)</span>
                     <button class="copy-btn" onclick="copyBlock('b1', this)">Másolás</button>
                 </div>
                 <div class="code-block-content" id="b1">
-                    <pre><code class="language-matlab">%% Állapotteres szabályozás folytonos időben
-%% Mechanikai lengőrendszer leírása</code></pre>
+
+                    <!-- Feladat ábrája (ha feltöltöd a GitHubra pelda_1_feladat.png néven, itt jelenik meg) -->
+                    <div class="wiki-figure">
+                        <img src="pelda_1_feladat.png" alt="1. gyakorló feladat mechanikai modellje" onerror="this.style.display='none'">
+                        <div class="wiki-caption">1.1. ábra. A kéttömegű mechanikai modell és a feladatkiírás</div>
+                    </div>
+
+                    <h3 class="sub-heading">1. Mozgásegyenletek felírása (Newton II. törvénye: \(\sum F = m \cdot a\))</h3>
+                    <div class="math-box">
+                        <p><strong>\(m_1\) tömegre</strong> (jobbra hat az \(F\) húzóerő, balra visszatartja a rugó és a csillapító):</p>
+                        $$m_1 \ddot{x}_1 = F - k(x_1 - x_2) - b(\dot{x}_1 - \dot{x}_2)$$
+                        <p><strong>\(m_2\) tömegre</strong> (jobbra húzza a rugó és a csillapító a relatív elmozdulás/sebesség arányában):</p>
+                        $$m_2 \ddot{x}_2 = k(x_1 - x_2) + b(\dot{x}_1 - \dot{x}_2)$$
+                    </div>
+
+                    <h3 class="sub-heading">2. Laplace-transzformáció és az átviteli függvény (papíron)</h3>
+                    <p>Laplace-transzformáció zérus kezdeti feltételekkel (\(\dot{x} \to sX(s)\), \(\ddot{x} \to s^2X(s)\)) és rendezés \(X_1(s), X_2(s)\) szerint:</p>
+                    <div class="math-box">
+                        $$(m_1 s^2 + bs + k)X_1(s) - (bs + k)X_2(s) = F(s)$$
+                        $$(m_2 s^2 + bs + k)X_2(s) = (bs + k)X_1(s)$$
+                    </div>
+                    <p>\(X_2(s)\) kifejezése a második egyenletből és behelyettesítése az elsőbe:</p>
+                    <div class="math-box">
+                        $$X_2(s) = \frac{bs + k}{m_2 s^2 + bs + k} X_1(s)$$
+                        $$\left[ m_1 s^2 + bs + k - \frac{(bs + k)^2}{m_2 s^2 + bs + k} \right] X_1(s) = F(s)$$
+                    </div>
+                    <p>Közös nevezőre hozás és egyszerűsítés (a számlálóban a \((bs + k)^2\) tagok kiesnek):</p>
+                    <div class="math-box">
+                        $$\frac{m_1 m_2 s^4 + b(m_1 + m_2)s^3 + k(m_1 + m_2)s^2}{m_2 s^2 + bs + k} X_1(s) = F(s)$$
+                        <p><strong>A keresett \(W(s) = \frac{X_1(s)}{F(s)}\) átviteli függvény (bemenet: \(F\), kimenet: \(x_1\)):</strong></p>
+                        $$W(s) = \frac{X_1(s)}{F(s)} = \frac{m_2 s^2 + bs + k}{m_1 m_2 s^4 + b(m_1 + m_2)s^3 + k(m_1 + m_2)s^2}$$
+                    </div>
+
+                    <h3 class="sub-heading">3–5. MATLAB script (soronként felkommentezve ZH-hoz)</h3>
+                    <pre><code class="language-matlab">clear; clc; close all;              % Munkaterület (Workspace), parancsablak és nyitott ábrák törlése
+
+%% 3. feladat: Rendszerparaméterek és az átviteli függvény objektum létrehozása
+m1 = 1;                             % Első test tömege [kg]
+m2 = 0.5;                           % Második test tömege [kg]
+b  = 0.1;                           % Viszkózus csillapítási tényező [Ns/m]
+k  = 10;                            % Rugómerevség [N/m]
+
+s = tf('s');                        % Laplace-operátor ('s') definiálása átviteli függvény íráshoz
+% Átviteli függvény W(s) = X1(s)/F(s) felírása a levezetett képlet alapján (pontosvessző nélkül kiírja):
+W = (m2*s^2 + b*s + k) / (m1*m2*s^4 + b*(m1 + m2)*s^3 + k*(m1 + m2)*s^2)
+
+%% 4. feladat: Pólusok, zérusok meghatározása és pólus-zérus térkép
+p = pole(W)                         % Nevező gyökei (pólusok) -> stabilitást és tranziens alakját adják
+z = zero(W)                         % Számláló gyökei (zérusok)
+
+figure;                             % Új grafikus ablak nyitása
+pzmap(W);                           % Pólusok (x) és zérusok (o) ábrázolása a komplex számsíkon
+grid on;                            % Rácsvonalak bekapcsolása a könnyebb leolvasáshoz
+title('Pólus-zérus térkép');        % Ábra címe
+
+%% 5. feladat: Ugrásválasz kiszámolása és mentése a Workspace-be
+% A step() két kimeneti változóval nem rajzol, hanem elmenti a válaszvektort (stepOut) és az időt (tOut):
+[stepOut, tOut] = step(W);          % Egységugrás-válasz kiszámítása és mentése a kért változónevekkel
+
+figure;                             % Új grafikus ablak az ugrásválasznak
+plot(tOut, stepOut);                % Időfüggvény kirajzolása (x-tengely: tOut, y-tengely: stepOut)
+grid on;                            % Rácsvonalak bekapcsolása
+title('Ugrásválasz');               % Ábra címe
+xlabel('Idő [s]');                  % Vízszintes tengely felirata
+ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg elmozdulása)</code></pre>
+
+                    <h3 class="sub-heading">4. feladat papíros része (Tranziens függvény felírása a pólusokból)</h3>
+                    <div class="math-box">
+                        <ul>
+                            <li><strong>Pólusok:</strong> \(p_{1,2} = 0\) (kétszeres pólus az origóban), \(p_{3,4} \approx -0{,}15 \pm 5{,}4752j\)</li>
+                            <li><strong>Zérusok:</strong> \(z_{1,2} \approx -0{,}1 \pm 4{,}4710j\)</li>
+                        </ul>
+                        <p><strong>Tranziens függvény valós alakban</strong> (a kétszeres \(p=0\) pólus miatt \(c_1 + c_2 t\) szerepel az elején, a komplex konjugált pár miatt pedig csillapított szinusz/koszinusz):</p>
+                        $$x_{1,\text{tr}}(t) = c_1 + c_2 t + e^{-0{,}15t}\big(c_3 \cos(5{,}4752t) + c_4 \sin(5{,}4752t)\big) \qquad (c_1 \dots c_4 \in \mathbb{R})$$
+                    </div>
+
+                    <h3 class="sub-heading">6. Simulink szimuláció összeállítása (2024a verzió)</h3>
+                    <p>Nyiss egy új modellt (<code>simulink</code> \(\rightarrow\) <em>Blank Model</em>), állítsd a felső sávban a <strong>Stop Time</strong> értékét <strong>20</strong>-ra, és kösd össze az alábbi blokkokat:</p>
+                    <ul class="simulink-list">
+                        <li><strong>Sine Wave</strong> (<em>Sources</em>): <code>Amplitude = 2</code>, <code>Frequency (rad/sec) = 1.2</code></li>
+                        <li><strong>Random Number</strong> (<em>Sources</em>): <code>Mean = 0</code>, <code>Variance = 1e-6</code> (mivel a szórás \(\sigma = 10^{-3}\), a variancia ennek a négyzete: \(\sigma^2 = 10^{-6}\)), <code>Sample time = 0.01</code></li>
+                        <li><strong>Add</strong> (<em>Math Operations</em>): összeadja a <em>Sine Wave</em> és a <em>Random Number</em> jeleit \(\rightarrow\) ez adja az \(u(t) = 2\sin(1{,}2t) + w(t)\) bemenetet</li>
+                        <li><strong>Transfer Fcn</strong> (<em>Continuous</em>):
+                            <br>• <code>Numerator = [0.5 0.1 10]</code> (mivel \(m_2 s^2 + bs + k = 0{,}5s^2 + 0{,}1s + 10\))
+                            <br>• <code>Denominator = [0.5 0.15 15 0 0]</code> (mivel \(m_1 m_2 s^4 + b(m_1+m_2)s^3 + k(m_1+m_2)s^2 + 0\cdot s + 0 = 0{,}5s^4 + 0{,}15s^3 + 15s^2\))
+                            <br>• Bemenete az <em>Add</em> blokk kimenete</li>
+                        <li><strong>Scope</strong> (<em>Sinks</em>): két bemenettel (fogaskerék ikon \(\rightarrow\) <em>Number of input ports: 2</em>) ábrázolja egyszerre az <em>Add</em> kimenetét (\(u\)) és a <em>Transfer Fcn</em> kimenetét (\(x_1\)). Mentés: <em>Save As \(\rightarrow\) Simulink 2024a (*.slx)</em>.</li>
+                    </ul>
+
                 </div>
             </div>
 
-            <!-- Blokk 2 -->
+            <!-- ===================================================================== -->
+            <!-- 2. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- ===================================================================== -->
+            <h2 class="section-heading" id="feladat-2">2. gyakorló feladat</h2>
             <div class="code-block-wrapper searchable">
                 <div class="code-block-topbar">
-                    <span>MATLAB blokk – Paraméterek és mátrixok (1-es típusú anyag helye)</span>
+                    <span>2. gyakorló feladat – Teljes kidolgozás</span>
                     <button class="copy-btn" onclick="copyBlock('b2', this)">Másolás</button>
                 </div>
                 <div class="code-block-content" id="b2">
-                    <pre><code class="language-matlab">% Ide másold be a saját 1-es típusú kódodat kommentelve:
-m = 2;              % Tömeg [kg]
-k = 0.75;           % Rugómerevség [N/m]
-b = 0.25;           % Csillapítási tényező [Ns/m]
-
-% Állapottér mátrixok összeállítása
-A = [0 1; -k/m -b/m];
-B = [0; 1/m];
-C = [1 0];
-D = 0;
-
-sys = ss(A, B, C, D);   % Állapottér modell létrehozása</code></pre>
+                    <p><em>Ide kerül a 2. gyakorló feladat anyaga, amint elküldöd.</em></p>
                 </div>
             </div>
 
-            <!-- 3. SZEKCIÓ -->
-            <h2 class="section-heading" id="sec-3">Állapotvisszacsatolás tervezése</h2>
-
+            <!-- ===================================================================== -->
+            <!-- 3. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- ===================================================================== -->
+            <h2 class="section-heading" id="feladat-3">3. gyakorló feladat</h2>
             <div class="code-block-wrapper searchable">
                 <div class="code-block-topbar">
-                    <span>MATLAB blokk – Pólusáthelyezés és Ackermann-formula</span>
+                    <span>3. gyakorló feladat – Teljes kidolgozás</span>
                     <button class="copy-btn" onclick="copyBlock('b3', this)">Másolás</button>
                 </div>
                 <div class="code-block-content" id="b3">
-                    <pre><code class="language-matlab">% Ide kerül a saját 1-es típusú állapotvisszacsatolás kódod soronként kommentelve
-damp(A);                    % Nyitott kör sajátértékeinek és csillapításának vizsgálata
-Mc = ctrb(A, B);            % Irányíthatósági mátrix számítása
-rank(Mc);                   % Teljes rang ellenőrzése (ha n, akkor irányítható)</code></pre>
+                    <p><em>Ide kerül a 3. gyakorló feladat anyaga, amint elküldöd.</em></p>
                 </div>
             </div>
 
-            <!-- 4-8. SZEKCIÓK HELYE -->
-            <h2 class="section-heading" id="sec-4">Alapjel miatti korrekció</h2>
+            <!-- ===================================================================== -->
+            <!-- 4. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- ===================================================================== -->
+            <h2 class="section-heading" id="feladat-4">4. gyakorló feladat</h2>
             <div class="code-block-wrapper searchable">
                 <div class="code-block-topbar">
-                    <span>MATLAB blokk – Alapjel-kompenzáció (Nx, Nu)</span>
+                    <span>4. gyakorló feladat – Teljes kidolgozás</span>
                     <button class="copy-btn" onclick="copyBlock('b4', this)">Másolás</button>
                 </div>
                 <div class="code-block-content" id="b4">
-                    <pre><code class="language-matlab">% Ide kerül az alapjel miatti korrekció kidolgozott kódja</code></pre>
-                </div>
-            </div>
-
-            <h2 class="section-heading" id="sec-5">A beavatkozó jel kezdeti és végértékének számítása</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
-                    <span>MATLAB blokk – Beavatkozó jel határai</span>
-                    <button class="copy-btn" onclick="copyBlock('b5', this)">Másolás</button>
-                </div>
-                <div class="code-block-content" id="b5">
-                    <pre><code class="language-matlab">% Ide kerül a beavatkozó jel kezdeti és végértékének számítása</code></pre>
-                </div>
-            </div>
-
-            <h2 class="section-heading" id="sec-6">Állapotmegfigyelő tervezése</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
-                    <span>MATLAB blokk – Állapotmegfigyelő (L)</span>
-                    <button class="copy-btn" onclick="copyBlock('b6', this)">Másolás</button>
-                </div>
-                <div class="code-block-content" id="b6">
-                    <pre><code class="language-matlab">% Ide kerül az állapotmegfigyelő tervezés kódja</code></pre>
-                </div>
-            </div>
-
-            <h2 class="section-heading" id="sec-7">Terhelésbecslő tervezése</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
-                    <span>MATLAB blokk – Terhelésbecslő</span>
-                    <button class="copy-btn" onclick="copyBlock('b7', this)">Másolás</button>
-                </div>
-                <div class="code-block-content" id="b7">
-                    <pre><code class="language-matlab">% Ide kerül a terhelésbecslő tervezés kódja</code></pre>
-                </div>
-            </div>
-
-            <h2 class="section-heading" id="sec-8">Integráló szabályozás tervezése</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
-                    <span>MATLAB blokk – Integráló szabályozás</span>
-                    <button class="copy-btn" onclick="copyBlock('b8', this)">Másolás</button>
-                </div>
-                <div class="code-block-content" id="b8">
-                    <pre><code class="language-matlab">% Ide kerül az integráló szabályozás tervezés kódja</code></pre>
+                    <p><em>Ide kerül a 4. gyakorló feladat anyaga, amint elküldöd.</em></p>
                 </div>
             </div>
 
