@@ -3,12 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIK Wiki</title>
-    <link rel="icon" type="image/png" href="Képernyőfelvétel (957).png">
-    
-    <!-- Matekos képletek megjelenítéséhez (MathJax) -->
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
+    <title>Szabályozástechnika - Folytonosidejű állapotteres szabályozók tervezése – VIK Wiki</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
     <!-- Kódok színezéséhez (Highlight.js) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -20,6 +17,7 @@
             --wiki-blue-hover: #0b0080;
             --wiki-accent: #3366cc;
             --bg-sidebar: #f6f6f6;
+            --bg-box: #f8f9fa;
             --border-color: #a2a9b1;
             --border-light: #eaecf0;
         }
@@ -38,7 +36,7 @@
         a { color: var(--wiki-blue); text-decoration: none; }
         a:hover { text-decoration: underline; color: var(--wiki-blue-hover); }
 
-        /* Felső fejléc (VIK Wiki stílus) */
+        /* Felső VIK Wiki fejléc */
         .top-header {
             display: flex;
             align-items: center;
@@ -46,7 +44,7 @@
             height: 50px;
             padding: 0 24px;
             border-bottom: 1px solid var(--border-light);
-            background: #fff;
+            background: #ffffff;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -54,7 +52,7 @@
         .site-title {
             font-family: "Linux Libertine", Georgia, Times, serif;
             font-size: 22px;
-            color: #000;
+            color: #000000;
             text-decoration: none;
             width: 196px;
         }
@@ -84,7 +82,7 @@
             cursor: pointer;
         }
 
-        /* Fő elrendezés: bal oldalsáv + jobb tartalom */
+        /* Oldal fő elrendezése */
         .page-wrapper {
             display: flex;
             min-height: calc(100vh - 50px);
@@ -101,7 +99,7 @@
         .wiki-logo {
             text-align: center;
             margin-bottom: 24px;
-            padding: 14px 0;
+            padding: 12px 0;
         }
         .wiki-logo-text {
             font-weight: 900;
@@ -110,7 +108,7 @@
             font-family: Arial, sans-serif;
         }
         .nav-box {
-            background: #fff;
+            background: #ffffff;
             border: 1px solid var(--border-light);
             padding: 12px;
             margin-bottom: 16px;
@@ -130,14 +128,14 @@
         }
         .nav-box li { margin-bottom: 4px; font-size: 13px; }
 
-        /* Középső tartalmi rész */
+        /* Középső tartalom */
         .main-content {
             flex-grow: 1;
             padding: 24px 40px 60px 40px;
             max-width: 1100px;
         }
 
-        /* Főcím kék aláhúzással */
+        /* Főcím vastag kék aláhúzással */
         h1.page-title {
             font-family: "Linux Libertine", Georgia, Times, serif;
             font-size: 28px;
@@ -145,7 +143,7 @@
             margin: 0;
             padding-bottom: 4px;
             border-bottom: 3px solid var(--wiki-accent);
-            color: #000;
+            color: #000000;
         }
         .subtitle {
             font-style: italic;
@@ -155,27 +153,70 @@
             margin-bottom: 14px;
         }
 
-        /* Fülek (Kezdőlap, Vitalap, Lapforrás, Laptörténet) */
+        /* MediaWiki fülek */
         .wiki-tabs {
             display: flex;
             justify-content: space-between;
             border-bottom: 1px solid var(--border-light);
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             font-size: 13px;
         }
         .tab-group { display: flex; gap: 16px; }
         .tab {
             padding: 6px 2px;
             color: var(--wiki-blue);
-            cursor: pointer;
         }
         .tab.active {
-            color: #000;
+            color: #000000;
             font-weight: bold;
             border-bottom: 2px solid var(--wiki-accent);
         }
 
-        /* Szekció címsorok (szürke aláhúzással) */
+        .back-link {
+            margin: 12px 0 18px 0;
+            font-size: 13px;
+        }
+
+        /* Tartalomjegyzék doboz (összecsukható) */
+        .toc-box {
+            display: inline-block;
+            min-width: 310px;
+            background-color: var(--bg-box);
+            border: 1px solid var(--border-light);
+            padding: 12px 18px;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+        .toc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+        .toc-title {
+            font-weight: bold;
+            color: #202122;
+        }
+        .toc-toggle {
+            font-size: 12px;
+            color: var(--wiki-blue);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .toc-toggle:hover { text-decoration: underline; }
+        .toc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .toc-list li { margin: 4px 0; }
+        .toc-num { color: #54595d; margin-right: 6px; }
+
+        /* Fejezetcímek */
         h2.section-heading {
             font-family: "Linux Libertine", Georgia, Times, serif;
             font-size: 22px;
@@ -184,73 +225,83 @@
             padding-bottom: 3px;
             margin-top: 32px;
             margin-bottom: 14px;
-            color: #000;
+            color: #000000;
         }
 
-        /* Kétoszlopos elrendezés */
-        .two-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            margin-top: 10px;
+        /* Blokk tároló – tetején a teljes blokkot másoló gombbal */
+        .code-block-wrapper {
+            border: 1px solid #dcdfe4;
+            background-color: var(--bg-box);
+            margin: 16px 0 24px 0;
         }
-
-        /* Wiki információs / képlet doboz */
-        .wiki-box {
-            background: #f8f9fa;
-            border: 1px solid var(--border-color);
-            padding: 14px 18px;
-            margin: 16px 0;
-        }
-        .wiki-box-title {
-            font-weight: bold;
-            margin-bottom: 6px;
-            color: #000;
-        }
-
-        /* Kódblokk Wiki stílusban */
-        .code-entry {
-            margin-bottom: 28px;
-            border: 1px solid var(--border-light);
-            background: #f8f9fa;
-            padding: 16px;
-        }
-        .code-header {
+        .code-block-topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
-            border-bottom: 1px solid var(--border-light);
-            padding-bottom: 6px;
+            background-color: #eef1f5;
+            border-bottom: 1px solid #dcdfe4;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #54595d;
         }
-        .code-title { font-weight: bold; font-size: 15px; }
         .copy-btn {
-            background: #fff;
+            background-color: #ffffff;
             border: 1px solid var(--border-color);
-            padding: 3px 10px;
+            color: #202122;
+            padding: 2px 10px;
             font-size: 12px;
             cursor: pointer;
             border-radius: 2px;
         }
-        .copy-btn:hover { background: #eaecf0; }
-        pre { margin: 0; border: 1px solid #eaecf0; background: #fff !important; }
-        code { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+        .copy-btn:hover {
+            background-color: #eaecf0;
+            color: var(--wiki-blue);
+        }
+        .code-block-content {
+            padding: 12px 16px;
+            background-color: var(--bg-box);
+        }
+        .code-block-content pre {
+            margin: 0;
+            background: transparent !important;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        /* Ábra megjelenítés */
+        .wiki-figure {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .wiki-figure img {
+            max-width: 100%;
+            height: auto;
+        }
+        .wiki-caption {
+            font-size: 13px;
+            font-weight: bold;
+            color: #202122;
+            margin-top: 6px;
+        }
 
         @media (max-width: 800px) {
             .page-wrapper { flex-direction: column; }
             .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); }
-            .two-columns { grid-template-columns: 1fr; }
             .main-content { padding: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Felső fejléc -->
+    <!-- Felső VIK Wiki fejléc -->
     <header class="top-header">
-        <a href="#kezdolap" class="site-title">VIK Wiki</a>
+        <a href="index.html" class="site-title">VIK Wiki</a>
         <div class="search-box">
-            <input type="text" id="searchInput" onkeyup="filterContent()" placeholder="Keresés ezen: VIK Wiki">
+            <input type="text" id="searchInput" onkeyup="filterBlocks()" placeholder="Keresés ezen: VIK Wiki">
             <span>🔍</span>
         </div>
         <div class="header-right">👤 Bejelentkezés ▾</div>
@@ -268,190 +319,229 @@
             <div class="nav-box">
                 <h3>Navigáció</h3>
                 <ul>
-                    <li><a href="#kezdolap">GYIK</a></li>
-                    <li><a href="#matek-alapok">Segítség</a></li>
-                    <li><a href="#differencial">Friss változtatások</a></li>
-                    <li><a href="#kodok">Lap találomra</a></li>
-                    <li><a href="#kodok">Fájl feltöltése</a></li>
+                    <li><a href="index.html">1-es típus (VIK Wiki)</a></li>
+                    <li><a href="mogi.html">2-es típus (MOGI)</a></li>
+                    <li><a href="#sec-1">Simulink modellek</a></li>
+                    <li><a href="#sec-2">Lengőrendszer leírása</a></li>
+                    <li><a href="#sec-3">Állapotvisszacsatolás</a></li>
                 </ul>
             </div>
 
             <div class="nav-box">
                 <h3>Egyetem</h3>
                 <ul>
-                    <li><a href="#matek-alapok">Info BSc</a></li>
-                    <li><a href="#matek-alapok">Villany BSc</a></li>
-                    <li><a href="#differencial">Üzinfo BProf</a></li>
-                    <li><a href="#kod-1">iMSc</a></li>
-                    <li><a href="#kod-2">Info MSc</a></li>
-                    <li><a href="#kod-3">Villany MSc</a></li>
-                    <li><a href="#kodok">Eümérnök MSc</a></li>
+                    <li><a href="index.html">Info BSc</a></li>
+                    <li><a href="index.html">Villany BSc</a></li>
+                    <li><a href="index.html">Üzinfo BProf</a></li>
+                    <li><a href="index.html">iMSc</a></li>
+                    <li><a href="index.html">Info MSc</a></li>
+                    <li><a href="index.html">Villany MSc</a></li>
+                    <li><a href="index.html">Eümérnök MSc</a></li>
+                    <li><a href="index.html">Gazdinfo MSc</a></li>
+                    <li><a href="index.html">Doktori képzés</a></li>
+                    <li><a href="index.html">Kötválok</a></li>
+                    <li><a href="index.html">Szabválok</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-box">
+                <h3>Több</h3>
+                <ul>
+                    <li><a href="#toc">Mi hivatkozik erre?</a></li>
+                    <li><a href="#toc">Kapcsolódó változtatások</a></li>
+                    <li><a href="#toc">Nyomtatható változat</a></li>
+                    <li><a href="#toc">Lapinformációk</a></li>
                 </ul>
             </div>
         </aside>
 
-        <!-- Középső tartalom -->
-        <main class="main-content" id="kezdolap">
-            <h1 class="page-title">Kezdőlap</h1>
+        <!-- Középső szócikk tartalom -->
+        <main class="main-content">
+            <h1 class="page-title">Szabályozástechnika - Folytonosidejű állapotteres szabályozók tervezése</h1>
             <div class="subtitle">A VIK Wikiből</div>
 
             <div class="wiki-tabs">
                 <div class="tab-group">
-                    <a href="#kezdolap" class="tab active">📄 Kezdőlap</a>
-                    <a href="#matek-alapok" class="tab">💬 Vitalap</a>
+                    <a href="index.html" class="tab active">📄 Szócikk</a>
+                    <a href="mogi.html" class="tab">💬 2-es típusú anyag (MOGI)</a>
                 </div>
                 <div class="tab-group">
-                    <a href="#kodok" class="tab">[ ] Lapforrás</a>
-                    <a href="#kodok" class="tab">🕒 Laptörténet</a>
+                    <a href="#sec-1" class="tab">[ ] Lapforrás</a>
+                    <a href="#toc" class="tab">🕒 Laptörténet</a>
                 </div>
             </div>
 
-            <!-- Bevezető rész -->
-            <h2 class="section-heading">VIK Wiki</h2>
-            <p>
-                Üdvözlünk a VIK Wikin, a BME villanykarának hallgatói által karbantartott tanulmányi és közéleti wikin! Célunk, hogy a villanykar egységes közösségi és tanulmányi információforrása legyünk, és ebben te is segíthetsz, <a href="#kodok">te is lehetsz szerkesztő</a>!
-            </p>
-            <p>
-                <a href="#matek-alapok"><strong>A VIK Wiki bemutatkozása</strong></a> • 
-                <a href="#differencial"><strong>Szerkesztési segítség</strong></a> • 
-                <a href="#kodok"><strong>Wikis elérhetőségek</strong></a>
-            </p>
-            <p>
-                <strong>Közösségi szolgáltatások:</strong> <a href="#matek-alapok">AdminSCH</a> • <a href="#differencial">SCH Pincér</a> • <a href="#kodok">Profil és Körök</a>
-            </p>
-            <p>
-                <strong>Egyetemi oldalak:</strong> <a href="#matek-alapok">BME</a> • <a href="#matek-alapok">VIK</a> • <a href="#matek-alapok">KTH</a> • <a href="#matek-alapok">Neptun</a> • <a href="#kodok">VIK HK</a> • <a href="#kodok">EHK</a> • <a href="#kodok">HSZK</a> • <a href="#kodok">KEFIR</a>
-            </p>
+            <div class="back-link">
+                <a href="index.html">← Vissza az előző oldalra – <strong>Szabályozástechnika</strong></a>
+            </div>
 
-            <!-- 1. RÉSZ: MATEMATIKA (kétoszlopos elrendezés) -->
-            <div class="two-columns" id="matek-alapok">
-                <div>
-                    <h2 class="section-heading">Lineáris algebra</h2>
-                    <p>Az állapottér-leírás alapja a mátrixok sajátérték-feladata és az inverz számítás:</p>
-                    <div class="wiki-box">
-                        <div class="wiki-box-title">Karakterisztikus egyenlet</div>
-                        $$\det(\lambda \mathbf{I} - \mathbf{A}) = 0$$
-                    </div>
-                    <p>Egy \(2 \times 2\)-es mátrix inverze reguláris esetben (\(\det \mathbf{A} \neq 0\)):</p>
-                    $$\mathbf{A}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+            <!-- Tartalomjegyzék doboz -->
+            <div class="toc-box" id="toc">
+                <div class="toc-header">
+                    <span class="toc-title">Tartalomjegyzék</span>
+                    <button class="toc-toggle" onclick="toggleToc(this)">elrejtés</button>
                 </div>
+                <ul class="toc-list" id="tocList">
+                    <li><a href="#sec-1"><span class="toc-num">1</span> Simulink modellek</a></li>
+                    <li><a href="#sec-2"><span class="toc-num">2</span> A mechanikai lengőrendszer leírása</a></li>
+                    <li><a href="#sec-3"><span class="toc-num">3</span> Állapotvisszacsatolás tervezése</a></li>
+                    <li><a href="#sec-4"><span class="toc-num">4</span> Alapjel miatti korrekció</a></li>
+                    <li><a href="#sec-5"><span class="toc-num">5</span> A beavatkozó jel kezdeti és végértékének számítása</a></li>
+                    <li><a href="#sec-6"><span class="toc-num">6</span> Állapotmegfigyelő tervezése</a></li>
+                    <li><a href="#sec-7"><span class="toc-num">7</span> Terhelésbecslő tervezése</a></li>
+                    <li><a href="#sec-8"><span class="toc-num">8</span> Integráló szabályozás tervezése</a></li>
+                </ul>
+            </div>
 
-                <div>
-                    <h2 class="section-heading">Analízis és Integrálás</h2>
-                    <p>Folytonos rendszerek vizsgálatánál alapvető a határozott integrál és a Taylor-sorfejtés:</p>
-                    <div class="wiki-box">
-                        <div class="wiki-box-title">Newton–Leibniz-tétel</div>
-                        $$\int_{a}^{b} f(x)\,dx = F(b) - F(a)$$
-                    </div>
-                    <p>Az exponenciális függvény hatványsora:</p>
-                    $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$$
+            <!-- 1. SZEKCIÓ -->
+            <h2 class="section-heading" id="sec-1">Simulink modellek</h2>
+            <p><a href="#sec-1">Simulink modellek</a></p>
+            <ol>
+                <li>Töltsd le!</li>
+                <li>Csomagold ki!</li>
+                <li>Másold be a Matlab aktuális munkakönyvtárába!</li>
+            </ol>
+
+            <!-- 2. SZEKCIÓ -->
+            <h2 class="section-heading" id="sec-2">A mechanikai lengőrendszer leírása</h2>
+
+            <!-- Blokk 1 -->
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Rendszer definíció</span>
+                    <button class="copy-btn" onclick="copyBlock('b1', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b1">
+                    <pre><code class="language-matlab">%% Állapotteres szabályozás folytonos időben
+%% Mechanikai lengőrendszer leírása</code></pre>
                 </div>
             </div>
 
-            <div id="differencial">
-                <h2 class="section-heading">Differenciálegyenletek és Laplace-transzformáció</h2>
-                <p>Lineáris időinvariáns (LTI) rendszerek átviteli függvénye zérus kezdeti feltételek mellett az impulzusválasz Laplace-transzformáltja:</p>
-                <div class="wiki-box">
-                    <div class="wiki-box-title">Definíció és Átviteli függvény</div>
-                    $$F(s) = \mathcal{L}\{f(t)\} = \int_{0}^{\infty} f(t) e^{-st}\,dt \qquad \Longrightarrow \qquad W(s) = \frac{Y(s)}{U(s)}$$
+            <!-- Blokk 2 -->
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Paraméterek és mátrixok (1-es típusú anyag helye)</span>
+                    <button class="copy-btn" onclick="copyBlock('b2', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b2">
+                    <pre><code class="language-matlab">% Ide másold be a saját 1-es típusú kódodat kommentelve:
+m = 2;              % Tömeg [kg]
+k = 0.75;           % Rugómerevség [N/m]
+b = 0.25;           % Csillapítási tényező [Ns/m]
+
+% Állapottér mátrixok összeállítása
+A = [0 1; -k/m -b/m];
+B = [0; 1/m];
+C = [1 0];
+D = 0;
+
+sys = ss(A, B, C, D);   % Állapottér modell létrehozása</code></pre>
                 </div>
             </div>
 
-            <!-- 2. RÉSZ: FELTÖLTÖTT KÓDOK -->
-            <div id="kodok" style="margin-top: 50px;">
-                <h1 class="page-title">Feltöltött Kódjaim</h1>
-                <div class="subtitle">Forráskódok és algoritmusok gyűjteménye</div>
+            <!-- 3. SZEKCIÓ -->
+            <h2 class="section-heading" id="sec-3">Állapotvisszacsatolás tervezése</h2>
 
-                <!-- 1. kód -->
-                <div class="code-entry searchable" id="kod-1">
-                    <div class="code-header">
-                        <span class="code-title">1. Numerikus integrálás – Trapézszabály (C)</span>
-                        <button class="copy-btn" onclick="copyCode('code1')">Másolás</button>
-                    </div>
-                    <p>Határozott integrál közelítése \(n\) részintervallumra osztva.</p>
-                    <pre><code id="code1" class="language-c">#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-
-double f(double x) {
-    return sin(x);
-}
-
-double trapez(double a, double b, int n) {
-    double h = (b - a) / n;
-    double osszeg = 0.5 * (f(a) + f(b));
-    for (int i = 1; i &lt; n; i++) {
-        osszeg += f(a + i * h);
-    }
-    return osszeg * h;
-}
-
-int main() {
-    printf("Integrál értéke: %.6f\n", trapez(0, M_PI, 1000));
-    return 0;
-}</code></pre>
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Pólusáthelyezés és Ackermann-formula</span>
+                    <button class="copy-btn" onclick="copyBlock('b3', this)">Másolás</button>
                 </div>
-
-                <!-- 2. kód -->
-                <div class="code-entry searchable" id="kod-2">
-                    <div class="code-header">
-                        <span class="code-title">2. Diszkrét PID szabályozó szimuláció (Python)</span>
-                        <button class="copy-btn" onclick="copyCode('code2')">Másolás</button>
-                    </div>
-                    <p>Egyszerű idődiszkrét PID szabályozó lépésenkénti számítása.</p>
-                    <pre><code id="code2" class="language-python">class PID:
-    def __init__(self, Kp, Ki, Kd, dt):
-        self.Kp, self.Ki, self.Kd = Kp, Ki, Kd
-        self.dt = dt
-        self.integral = 0.0
-        self.prev_error = 0.0
-
-    def update(self, setpoint, measured):
-        error = setpoint - measured
-        self.integral += error * self.dt
-        derivative = (error - self.prev_error) / self.dt
-        self.prev_error = error
-        return self.Kp * error + self.Ki * self.integral + self.Kd * derivative</code></pre>
+                <div class="code-block-content" id="b3">
+                    <pre><code class="language-matlab">% Ide kerül a saját 1-es típusú állapotvisszacsatolás kódod soronként kommentelve
+damp(A);                    % Nyitott kör sajátértékeinek és csillapításának vizsgálata
+Mc = ctrb(A, B);            % Irányíthatósági mátrix számítása
+rank(Mc);                   % Teljes rang ellenőrzése (ha n, akkor irányítható)</code></pre>
                 </div>
-
-                <!-- 3. kód -->
-                <div class="code-entry searchable" id="kod-3">
-                    <div class="code-header">
-                        <span class="code-title">3. Átviteli függvény ugrásválasza (MATLAB)</span>
-                        <button class="copy-btn" onclick="copyCode('code3')">Másolás</button>
-                    </div>
-                    <p>Másodrendű lengőtag vizsgálata és Bode-diagram rajzolása.</p>
-                    <pre><code id="code3" class="language-matlab">s = tf('s');
-W = 10 / (s^2 + 2*s + 10);
-
-figure;
-subplot(2,1,1);
-step(W);
-title('Ugrásválasz');
-grid on;
-
-subplot(2,1,2);
-bode(W);
-grid on;</code></pre>
-                </div>
-
             </div>
+
+            <!-- 4-8. SZEKCIÓK HELYE -->
+            <h2 class="section-heading" id="sec-4">Alapjel miatti korrekció</h2>
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Alapjel-kompenzáció (Nx, Nu)</span>
+                    <button class="copy-btn" onclick="copyBlock('b4', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b4">
+                    <pre><code class="language-matlab">% Ide kerül az alapjel miatti korrekció kidolgozott kódja</code></pre>
+                </div>
+            </div>
+
+            <h2 class="section-heading" id="sec-5">A beavatkozó jel kezdeti és végértékének számítása</h2>
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Beavatkozó jel határai</span>
+                    <button class="copy-btn" onclick="copyBlock('b5', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b5">
+                    <pre><code class="language-matlab">% Ide kerül a beavatkozó jel kezdeti és végértékének számítása</code></pre>
+                </div>
+            </div>
+
+            <h2 class="section-heading" id="sec-6">Állapotmegfigyelő tervezése</h2>
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Állapotmegfigyelő (L)</span>
+                    <button class="copy-btn" onclick="copyBlock('b6', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b6">
+                    <pre><code class="language-matlab">% Ide kerül az állapotmegfigyelő tervezés kódja</code></pre>
+                </div>
+            </div>
+
+            <h2 class="section-heading" id="sec-7">Terhelésbecslő tervezése</h2>
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Terhelésbecslő</span>
+                    <button class="copy-btn" onclick="copyBlock('b7', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b7">
+                    <pre><code class="language-matlab">% Ide kerül a terhelésbecslő tervezés kódja</code></pre>
+                </div>
+            </div>
+
+            <h2 class="section-heading" id="sec-8">Integráló szabályozás tervezése</h2>
+            <div class="code-block-wrapper searchable">
+                <div class="code-block-topbar">
+                    <span>MATLAB blokk – Integráló szabályozás</span>
+                    <button class="copy-btn" onclick="copyBlock('b8', this)">Másolás</button>
+                </div>
+                <div class="code-block-content" id="b8">
+                    <pre><code class="language-matlab">% Ide kerül az integráló szabályozás tervezés kódja</code></pre>
+                </div>
+            </div>
+
         </main>
     </div>
 
     <script>
-        function copyCode(elementId) {
-            const codeText = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(codeText).then(() => {
-                alert("Kód kimásolva a vágólapra!");
+        // Teljes blokk másolása a tetején lévő gombbal
+        function copyBlock(elementId, btn) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = "Kimásolva!";
+                setTimeout(() => { btn.innerText = orig; }, 1500);
             });
         }
 
-        function filterContent() {
+        // Tartalomjegyzék elrejtése / megjelenítése
+        function toggleToc(btn) {
+            const list = document.getElementById('tocList');
+            if (list.style.display === 'none') {
+                list.style.display = 'block';
+                btn.innerText = 'elrejtés';
+            } else {
+                list.style.display = 'none';
+                btn.innerText = 'megjelenítés';
+            }
+        }
+
+        // Keresés a blokkok között
+        function filterBlocks() {
             const query = document.getElementById('searchInput').value.toLowerCase();
-            const entries = document.querySelectorAll('.searchable');
-            entries.forEach(entry => {
-                const text = entry.innerText.toLowerCase();
-                entry.style.display = text.includes(query) ? 'block' : 'none';
+            document.querySelectorAll('.searchable').forEach(block => {
+                block.style.display = block.innerText.toLowerCase().includes(query) ? 'block' : 'none';
             });
         }
     </script>
