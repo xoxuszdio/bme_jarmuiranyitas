@@ -289,8 +289,8 @@
             </li>
             <li><a href="#sec-6-2">6.2. Állapotirányítás</a>
                 <ul>
-                    <li><a href="#sec-6-2-1">6.2.1. Állapotvisszacsatolás és hatása a rendszer időállandóira</a></li>
-                    <li><a href="#sec-6-2-2">6.2.2. Irányíthatósági mátrix</a></li>
+                    <li><a href="#sec-6-2-1">6.2.1. Mozgásegyenletek rendezése és Simulink modell felépítése</a></li>
+                    <li><a href="#sec-6-2-2">6.2.2. MATLAB Function blokkok és szimulációs beállítások</a></li>
                     <li><a href="#sec-6-2-3">6.2.3. Konstans referenciajel előírása és referenciajel kompenzáció</a>
                         <ul>
                             <li><a href="#sec-6-2-3-1">6.2.3.1. A visszacsatolás hatásának kompenzálása MIMO esetben</a></li>
@@ -425,23 +425,176 @@
     </p>
 
     <!-- ===================================================================== -->
-    <!-- 6.2. ÁLLAPOTIRÁNYÍTÁS SZEKCIÓ -->
+    <!-- 6.2. ÁLLAPOTIRÁNYÍTÁS SZEKCIÓ (RUGALMAS INGA SIMULINK KIDOLGOZÁS) -->
     <!-- ===================================================================== -->
     <h2 class="section-title" id="sec-6-2">6.2. Állapotirányítás</h2>
 
-    <h3 class="subsection-title" id="sec-6-2-1">6.2.1. Állapotvisszacsatolás és hatása a rendszer időállandóira</h3>
-    <p>
-        Lineáris állapotvisszacsatolás esetén a beavatkozó jelet az \(\mathbf{u}(t) = -\mathbf{K}\mathbf{x}(t) + \mathbf{N}\mathbf{r}(t)\) törvény szerint képezzük. Ekkor a zárt kör rendszermátrixa \(\mathbf{A}_z = \mathbf{A} - \mathbf{B}\mathbf{K}\) alakú lesz.
-    </p>
+    <div class="mogi-figure">
+        <a href="zhpelda2.png" target="_blank" title="Kattints a nagyításhoz">
+            <img src="zhpelda2.png" alt="Rugalmas felfüggesztésű inga modellje" onerror="this.parentElement.parentElement.style.display='none'">
+        </a>
+        <div class="mogi-caption">6-1. ábra (nagyítás kattintással)</div>
+    </div>
 
-    <h3 class="subsection-title" id="sec-6-2-2">6.2.2. Irányíthatósági mátrix</h3>
-    <p>
-        A pólusok tetszőleges áthelyezhetőségének szükséges és elégséges feltétele, hogy az irányíthatósági mátrix teljes rangú legyen:
-    </p>
+    <h3 class="subsection-title" id="sec-6-2-1">6.2.1. Mozgásegyenletek rendezése és Simulink modell felépítése</h3>
+
+    <p><strong>1. egyenlet (\(\varphi\) szögelfordulás):</strong> Az eredeti egyenletből átvisszük a többi tagot a jobb oldalra, majd mindkét oldalt elosztjuk \(m r^2\)-tel, hogy \(\ddot{\varphi}\) egyedül maradjon:</p>
     <div class="equation-row">
-        <div class="equation-math">$$\mathbf{M}_i = \begin{bmatrix} \mathbf{B} & \mathbf{A}\mathbf{B} & \mathbf{A}^2\mathbf{B} & \dots & \mathbf{A}^{n-1}\mathbf{B} \end{bmatrix}, \qquad \text{rank}(\mathbf{M}_i) = n$$</div>
+        <div class="equation-math">$$m \ddot{\varphi} r^2 + 2 m \dot{\varphi} \dot{r} r + m g r \sin \varphi = M(t)$$</div>
         <div class="equation-num">(6.7)</div>
     </div>
+    <div class="equation-row">
+        <div class="equation-math">$$m \ddot{\varphi} r^2 = M(t) - 2 m \dot{\varphi} \dot{r} r - m g r \sin \varphi \qquad \Big/ : (m r^2)$$</div>
+        <div class="equation-num">(6.8)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$\ddot{\varphi} = \frac{M(t)}{m r^2} - \frac{2 \dot{\varphi} \dot{r}}{r} - \frac{g}{r} \sin \varphi$$</div>
+        <div class="equation-num">(6.9)</div>
+    </div>
+
+    <p><strong>2. egyenlet (\(r\) sugárirányú mozgás):</strong> Behelyettesítjük a rugóerő képletét (\(F_r(r) = k(r - r_0)\)), átrendezzük \(m \ddot{r}\)-re, majd elosztjuk az egészet \(m\)-mel:</p>
+    <div class="equation-row">
+        <div class="equation-math">$$m \ddot{r} - m \dot{\varphi}^2 r - m g \cos \varphi + k(r - r_0) = 0$$</div>
+        <div class="equation-num">(6.10)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$m \ddot{r} = m \dot{\varphi}^2 r + m g \cos \varphi - k(r - r_0) \qquad \Big/ : m$$</div>
+        <div class="equation-num">(6.11)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$\ddot{r} = \dot{\varphi}^2 r + g \cos \varphi - \frac{k}{m}(r - r_0)$$</div>
+        <div class="equation-num">(6.12)</div>
+    </div>
+
+    <div class="italic-sub">Simulink – 1. lépés: Szükséges blokkok listája</div>
+    <p>Nyiss egy üres Simulink modellt (<em>Blank Model</em>), és húzd be a rajzlapra az alábbi 12 darab blokkot:</p>
+    <ul>
+        <li><strong>3 db MATLAB Function</strong> (<em>Simulink / User-Defined Functions</em>) – egy a mechanikai modellnek, egy a bemenő \(M(t)\) nyomatéknak, egy az \((X, Y)\) átszámításnak</li>
+        <li><strong>4 db Integrator</strong> (<em>Simulink / Continuous</em>) – kettő a \(\varphi\)-nek, kettő az \(r\)-nek</li>
+        <li><strong>1 db Clock</strong> (<em>Simulink / Sources</em>) – a \(t\) szimulációs időhöz</li>
+        <li><strong>3 db Scope</strong> (<em>Simulink / Sinks</em>) – a \(\varphi\), \(r\) és \(M(t)\) külön ábrázolásához</li>
+        <li><strong>1 db XY Graph</strong> (<em>Simulink / Sinks</em>) – az \((X, Y)\) trajektória kirajzolásához</li>
+    </ul>
+
+    <h3 class="subsection-title" id="sec-6-2-2">6.2.2. MATLAB Function blokkok és szimulációs beállítások</h3>
+
+    <p><strong>A) Fő mechanikai MATLAB Function blokk (középső):</strong> Kattints rá duplán, töröld ki az alapértelmezett sorokat, és másold be az alábbi kódot (mentés vagy visszalépés után automatikusan megjelenik rajta az 5 bemeneti és a 2 kimeneti port):</p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Fő mechanikai MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-1', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-1" class="language-matlab">% FEJLÉC: Ez határozza meg a blokk lábait (portjait) a Simulinkben.
+% Bal oldali bemenetek: M (nyomaték), phi (szög), dphi (szögsebesség), r (hossz), dr (sugársebesség)
+% Jobb oldali kimenetek: ddphi (szöggyorsulás), ddr (sugárirányú gyorsulás)
+function [ddphi, ddr] = fcn(M, phi, dphi, r, dr)
+
+    % 1. Állandó paraméterek megadása a feladat szövege alapján
+    m  = 10;      % tömeg [kg]
+    g  = 9.81;    % gravitációs gyorsulás [m/s^2]
+    k  = 15;      % rugómerevség [N/m]
+    r0 = 3;       % a rugó nyújtatlan hossza [m]
+
+    % 2. Az 1. átrendezett mozgásegyenlet: szöggyorsulás (ddphi) kiszámítása
+    % A MATLAB radiánban számolja a sin()-t, ami pont megfelelő.
+    % M / (m * r^2)      -> külső hajtónyomaték gyorsító hatása
+    % (2 * dphi * dr)/r  -> Coriolis-tag (forgás + rugónyúlás együtt)
+    % (g / r) * sin(phi) -> gravitáció visszahúzó forgató hatása
+    ddphi = M / (m * r^2) - (2 * dphi * dr) / r - (g / r) * sin(phi);
+
+    % 3. A 2. átrendezett mozgásegyenlet: sugárirányú gyorsulás (ddr) kiszámítása
+    % dphi^2 * r         -> centrifugális gyorsulás (forgatáskor kifelé húzza a tömeget)
+    % g * cos(phi)       -> gravitáció sugárirányú komponense
+    % (k / m) * (r - r0) -> megnyúlt rugó visszahúzó gyorsulása
+    ddr = dphi^2 * r + g * cos(phi) - (k / m) * (r - r0);
+
+end</code></pre>
+    </div>
+
+    <p><strong>B) Bemeneti MATLAB Function blokk (\(M(t)\)-hez, felső):</strong> Kattints rá duplán, és írd bele a bemenő nyomaték képletét:</p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Bemeneti nyomaték M(t) MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-2', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-2" class="language-matlab">% Bemenet: t (aktuális szimulációs idő másodpercben a Clock blokkból)
+% Kimenet: M (a rendszerre ható nyomaték az adott időpillanatban)
+function M = fcn(t)
+
+    % A feladatban megadott időfüggő nyomaték képlete.
+    % Mivel t >= 0, a nevező (t + 1) mindig legalább 1, így sosem osztunk nullával.
+    M = 200 / (t + 1);
+
+end</code></pre>
+    </div>
+
+    <p><strong>C) Koordináta-transzformációs MATLAB Function blokk (\((X, Y)\)-hoz, alsó):</strong> Kattints rá duplán, és írd bele az \((X, Y)\) átszámítás képletét:</p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Koordináta-transzformáció (X, Y) MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-3', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-3" class="language-matlab">% Bemenetek: phi (aktuális szög radiánban), r (aktuális rugóhossz méterben)
+% Kimenetek: X (vízszintes pozíció), Y (függőleges pozíció)
+function [X, Y] = fcn(phi, r)
+
+    % Derékszögű koordináták kiszámítása a megadott képletek alapján.
+    % Azért van mínusz jel az Y előtt, mert az inga lefelé lóg (a felfüggesztés az origó).
+    X = r * sin(phi);
+    Y = -r * cos(phi);
+
+end</code></pre>
+    </div>
+
+    <p><strong>D) A 4 darab Integrator blokk:</strong> Nevezd el őket (<code>dphi</code>, <code>phi</code>, <code>dr</code>, <code>r</code>), majd kattints mindegyikre duplán, és állítsd be az <em>Initial condition</em> (kezdeti érték) mezőt:</p>
+    <ul>
+        <li><code>dphi</code> integrátor: <code>0</code></li>
+        <li><code>phi</code> integrátor: <code>0</code></li>
+        <li><code>dr</code> integrátor: <code>0</code></li>
+        <li><code>r</code> integrátor: <code>3.6</code> (tizedespontot használj; ha 0 maradna, a fő képletben nullával való osztás miatt hibát dobna)</li>
+    </ul>
+
+    <p><strong>E) XY Graph blokk:</strong> Kattints rá duplán, és írd át a tengelyhatárokat (különben az alapértelmezett \([-1, 1]\) tartományból azonnal kifut a görbe):</p>
+    <ul>
+        <li><code>x-min</code>: <code>-15</code>, <code>x-max</code>: <code>15</code></li>
+        <li><code>y-min</code>: <code>-17</code>, <code>y-max</code>: <code>2</code></li>
+    </ul>
+    <p><em>(A Clock és a 3 darab Scope blokkon belül nem kell semmit átállítani.)</em></p>
+
+    <div class="italic-sub">Simulink – 3. lépés: Bekötések és a szimuláció indítása</div>
+    <p><em>(Vezetékezési szabály: két új portot bal egérgombbal húzva kötsz össze; meglévő fekete vezetékből jobb egérgombbal vagy Ctrl + bal egérgombbal tudsz új ágat leágaztatni.)</em></p>
+    <ol>
+        <li><strong>Bemenet (\(M(t)\)) bekötése:</strong>
+            <ul>
+                <li>Kösd a <em>Clock</em> kimenetét a felső <em>MATLAB Function</em> blokk <code>t</code> bemenetére.</li>
+                <li>Kösd ennek a <em>MATLAB Function</em> blokknak az <code>M</code> kimenetét a középső fő <em>MATLAB Function</em> blokk legfelső <code>M</code> bemenetére.</li>
+            </ul>
+        </li>
+        <li><strong>Integrátorláncok sorba kötése:</strong>
+            <ul>
+                <li>Felső lánc: középső <em>MATLAB Function</em> <code>ddphi</code> kimenete \(\rightarrow\) <code>dphi</code> integrátor \(\rightarrow\) <code>phi</code> integrátor.</li>
+                <li>Alsó lánc: középső <em>MATLAB Function</em> <code>ddr</code> kimenete \(\rightarrow\) <code>dr</code> integrátor \(\rightarrow\) <code>r</code> integrátor.</li>
+            </ul>
+        </li>
+        <li><strong>Visszacsatolások bekötése:</strong>
+            <ul>
+                <li>Ágaztasd le mind a 4 integrátor kimenő vezetékét (jobb egérgombbal), és kösd vissza őket a középső fő <em>MATLAB Function</em> blokk bal oldalán lévő, azonos nevű bemeneteire (<code>phi</code>, <code>dphi</code>, <code>r</code>, <code>dr</code>).</li>
+            </ul>
+        </li>
+        <li><strong>Ábrák bekötése:</strong>
+            <ul>
+                <li>3 külön <em>Scope</em>: Ágaztasd le külön-külön az első <em>Scope</em>-ra az <code>M</code> jelet, a másodikra a <code>phi</code> integrátor kimenetét, a harmadikra pedig az <code>r</code> integrátor kimenetét.</li>
+                <li><em>XY Graph</em>: Ágaztasd le a <code>phi</code> és az <code>r</code> integrátorok kimenetét az alsó <em>MATLAB Function</em> blokk bemeneteire, majd annak <code>X</code> kimenetét kösd az <em>XY Graph</em> felső, <code>Y</code> kimenetét pedig az <em>XY Graph</em> alsó bemenetére.</li>
+            </ul>
+        </li>
+        <li><strong>Szimuláció beállítása és futtatás:</strong>
+            <ul>
+                <li>A felső eszköztáron a <em>Stop Time</em> mezőt írd át <code>5</code>-re.</li>
+                <li>Nyisd meg a <em>Modeling \(\rightarrow\) Model Settings (Ctrl + E) \(\rightarrow\) Solver</em> menüt, és állítsd a <em>Max step size</em> értékét <code>0.01</code>-re, hogy simák legyenek a görbék.</li>
+                <li>Kattints a <em>Run</em> gombra, és nyisd meg a három <em>Scope</em>-ot, valamint az <em>XY Graph</em>-ot.</li>
+            </ul>
+        </li>
+    </ol>
 
     <h3 class="subsection-title" id="sec-6-2-3">6.2.3. Konstans referenciajel előírása és referenciajel kompenzáció</h3>
     <p>
@@ -449,7 +602,7 @@
     </p>
     <div class="equation-row">
         <div class="equation-math">$$N = -\frac{1}{\mathbf{C}(\mathbf{A} - \mathbf{B}\mathbf{K})^{-1}\mathbf{B}}$$</div>
-        <div class="equation-num">(6.8)</div>
+        <div class="equation-num">(6.13)</div>
     </div>
 
     <h3 class="subsection-title" id="sec-6-2-4">6.2.4. Állapotvisszacsatolás integráló taggal kiegészítve</h3>
@@ -468,33 +621,18 @@
     </p>
 
     <!-- ===================================================================== -->
-    <!-- 6.2.10. KIDOLGOZOTT FELADATOK AZ ÁLLAPOTIRÁNYÍTÁSRA (2-ES TÍPUSÚ FELADATOK) -->
+    <!-- 6.2.10. KIDOLGOZOTT FELADATOK AZ ÁLLAPOTIRÁNYÍTÁSRA -->
     <!-- ===================================================================== -->
     <h3 class="subsection-title" id="sec-6-2-10">6.2.10. Kidolgozott feladatok az állapotirányításra</h3>
 
     <h4 class="subsubsection-title" id="feladat-2-1">6.2.10.1. Megoldás</h4>
     <div class="solution-section">
-        <p><em>Ide kerül az 1. kidolgozott 2-es típusú feladat.</em></p>
+        <p><em>Ide kerül a következő kidolgozott feladat.</em></p>
     </div>
 
     <h4 class="subsubsection-title" id="feladat-2-2">6.2.10.2. Megoldás</h4>
     <div class="solution-section">
-        <p><em>Ide kerül a 2. kidolgozott 2-es típusú feladat.</em></p>
-    </div>
-
-    <h4 class="subsubsection-title" id="feladat-2-3">6.2.10.3. Megoldás</h4>
-    <div class="solution-section">
-        <p><em>Ide kerül a 3. kidolgozott 2-es típusú feladat.</em></p>
-    </div>
-
-    <h4 class="subsubsection-title" id="feladat-2-4">6.2.10.4. Megoldás</h4>
-    <div class="solution-section">
-        <p><em>Ide kerül a 4. kidolgozott 2-es típusú feladat.</em></p>
-    </div>
-
-    <h4 class="subsubsection-title" id="feladat-2-5">6.2.10.5. Megoldás</h4>
-    <div class="solution-section">
-        <p><em>Ide kerül az 5. kidolgozott 2-es típusú feladat.</em></p>
+        <p><em>Ide kerül a következő kidolgozott feladat.</em></p>
     </div>
 
     <!-- ===================================================================== -->
