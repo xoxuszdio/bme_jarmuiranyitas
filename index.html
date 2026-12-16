@@ -240,16 +240,13 @@
             padding-bottom: 3px;
         }
 
-        /* Blokk tároló – tetején a teljes blokkot másoló gombbal */
-        .code-block-wrapper {
+        /* Feladat fő kerete */
+        .task-card {
             border: 1px solid #dcdfe4;
-            background-color: var(--bg-box);
+            background-color: #ffffff;
             margin: 16px 0 28px 0;
         }
-        .code-block-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .task-card-header {
             background-color: #eef1f5;
             border-bottom: 1px solid #dcdfe4;
             padding: 6px 14px;
@@ -257,29 +254,46 @@
             font-weight: bold;
             color: #202122;
         }
+        .task-card-body {
+            padding: 16px 20px;
+        }
+
+        /* Csak a MATLAB kód doboza – ennek a tetején van a Másolás gomb */
+        .matlab-box {
+            border: 1px solid #c8ccd1;
+            background-color: var(--bg-box);
+            margin: 10px 0 16px 0;
+        }
+        .matlab-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #eaecf0;
+            border-bottom: 1px solid #c8ccd1;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333333;
+        }
         .copy-btn {
             background-color: #ffffff;
             border: 1px solid var(--border-color);
             color: #202122;
-            padding: 3px 12px;
+            padding: 2px 10px;
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
             border-radius: 2px;
         }
         .copy-btn:hover {
-            background-color: #eaecf0;
+            background-color: #f8f9fa;
             color: var(--wiki-blue);
+            border-color: var(--wiki-accent);
         }
-        .code-block-content {
-            padding: 16px 20px;
-            background-color: #ffffff;
-        }
-        .code-block-content pre {
-            margin: 10px 0;
+        .matlab-box pre {
+            margin: 0;
             padding: 12px 14px;
             background: var(--bg-box) !important;
-            border: 1px solid #eaecf0;
             overflow-x: auto;
         }
         code {
@@ -306,22 +320,26 @@
             margin-bottom: 6px;
         }
 
-        /* Ábra megjelenítés */
+        /* Kicsi, diszkrét ábra megjelenítés */
         .wiki-figure {
+            display: inline-block;
             text-align: center;
-            margin: 14px 0 20px 0;
+            background: #f8f9fa;
+            border: 1px solid #eaecf0;
+            padding: 6px;
+            margin: 4px 0 14px 0;
         }
         .wiki-figure img {
-            max-width: 650px;
+            max-width: 220px;
             width: 100%;
             height: auto;
-            border: 1px solid #eaecf0;
+            display: block;
+            margin: 0 auto;
         }
         .wiki-caption {
-            font-size: 13px;
-            font-weight: bold;
-            color: #202122;
-            margin-top: 6px;
+            font-size: 11px;
+            color: #54595d;
+            margin-top: 4px;
         }
 
         @media (max-width: 800px) {
@@ -424,17 +442,18 @@
             <!-- ===================================================================== -->
             <h2 class="section-heading" id="feladat-1">1. gyakorló feladat – Kéttömegű mechanikai lengőrendszer</h2>
 
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
+            <div class="task-card searchable">
+                <div class="task-card-header">
                     <span>1. gyakorló feladat – Teljes kidolgozás (Papíros levezetés + Kommentezett MATLAB + Simulink)</span>
-                    <button class="copy-btn" onclick="copyBlock('b1', this)">Másolás</button>
                 </div>
-                <div class="code-block-content" id="b1">
+                <div class="task-card-body">
 
-                    <!-- Feladat ábrája (ha feltöltöd a GitHubra pelda_1_feladat.png néven, itt jelenik meg) -->
-                    <div class="wiki-figure">
-                        <img src="pelda_1_feladat.png" alt="1. gyakorló feladat mechanikai modellje" onerror="this.style.display='none'">
-                        <div class="wiki-caption">1.1. ábra. A kéttömegű mechanikai modell és a feladatkiírás</div>
+                    <!-- Kicsi, diszkrét feladatábra -->
+                    <div class="wiki-figure" onerror="this.style.display='none'">
+                        <a href="pelda_1_feladat.png" target="_blank" title="Kattints a nagyításhoz">
+                            <img src="pelda_1_feladat.png" alt="1. gyakorló feladat" onerror="this.parentElement.parentElement.style.display='none'">
+                        </a>
+                        <div class="wiki-caption">1.1. ábra (kattints a nagyításhoz)</div>
                     </div>
 
                     <h3 class="sub-heading">1. Mozgásegyenletek felírása (Newton II. törvénye: \(\sum F = m \cdot a\))</h3>
@@ -464,9 +483,15 @@
                     </div>
 
                     <h3 class="sub-heading">3–5. MATLAB script (soronként felkommentezve ZH-hoz)</h3>
-                    <pre><code class="language-matlab">clear; clc; close all;              % Munkaterület (Workspace), parancsablak és nyitott ábrák törlése
+                    <!-- Csak a MATLAB kód doboza, tetején a Másolás gombbal -->
+                    <div class="matlab-box">
+                        <div class="matlab-box-header">
+                            <span>MATLAB kód (1. feladat)</span>
+                            <button class="copy-btn" onclick="copyCodeOnly('matlab-1', this)">Másolás</button>
+                        </div>
+                        <pre><code id="matlab-1" class="language-matlab">clear; clc; close all;              % Munkaterület (Workspace), parancsablak és nyitott ábrák törlése
 
-%% 3. feladat: Rendszerparaméterek és az átviteli függvény objektum létrehozása
+%% 3. feladat: Rendszerparaméterek és az átviteli függvény objektum létrehozasa
 m1 = 1;                             % Első test tömege [kg]
 m2 = 0.5;                           % Második test tömege [kg]
 b  = 0.1;                           % Viszkózus csillapítási tényező [Ns/m]
@@ -495,6 +520,7 @@ grid on;                            % Rácsvonalak bekapcsolása
 title('Ugrásválasz');               % Ábra címe
 xlabel('Idő [s]');                  % Vízszintes tengely felirata
 ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg elmozdulása)</code></pre>
+                    </div>
 
                     <h3 class="sub-heading">4. feladat papíros része (Tranziens függvény felírása a pólusokból)</h3>
                     <div class="math-box">
@@ -526,12 +552,11 @@ ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg e
             <!-- 2. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
             <!-- ===================================================================== -->
             <h2 class="section-heading" id="feladat-2">2. gyakorló feladat</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
+            <div class="task-card searchable">
+                <div class="task-card-header">
                     <span>2. gyakorló feladat – Teljes kidolgozás</span>
-                    <button class="copy-btn" onclick="copyBlock('b2', this)">Másolás</button>
                 </div>
-                <div class="code-block-content" id="b2">
+                <div class="task-card-body">
                     <p><em>Ide kerül a 2. gyakorló feladat anyaga, amint elküldöd.</em></p>
                 </div>
             </div>
@@ -540,12 +565,11 @@ ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg e
             <!-- 3. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
             <!-- ===================================================================== -->
             <h2 class="section-heading" id="feladat-3">3. gyakorló feladat</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
+            <div class="task-card searchable">
+                <div class="task-card-header">
                     <span>3. gyakorló feladat – Teljes kidolgozás</span>
-                    <button class="copy-btn" onclick="copyBlock('b3', this)">Másolás</button>
                 </div>
-                <div class="code-block-content" id="b3">
+                <div class="task-card-body">
                     <p><em>Ide kerül a 3. gyakorló feladat anyaga, amint elküldöd.</em></p>
                 </div>
             </div>
@@ -554,12 +578,11 @@ ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg e
             <!-- 4. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
             <!-- ===================================================================== -->
             <h2 class="section-heading" id="feladat-4">4. gyakorló feladat</h2>
-            <div class="code-block-wrapper searchable">
-                <div class="code-block-topbar">
+            <div class="task-card searchable">
+                <div class="task-card-header">
                     <span>4. gyakorló feladat – Teljes kidolgozás</span>
-                    <button class="copy-btn" onclick="copyBlock('b4', this)">Másolás</button>
                 </div>
-                <div class="code-block-content" id="b4">
+                <div class="task-card-body">
                     <p><em>Ide kerül a 4. gyakorló feladat anyaga, amint elküldöd.</em></p>
                 </div>
             </div>
@@ -568,9 +591,9 @@ ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg e
     </div>
 
     <script>
-        // Teljes blokk másolása a tetején lévő gombbal
-        function copyBlock(elementId, btn) {
-            const text = document.getElementById(elementId).innerText;
+        // Kizárólag a MATLAB kód másolása a vágólapra
+        function copyCodeOnly(codeElementId, btn) {
+            const text = document.getElementById(codeElementId).innerText;
             navigator.clipboard.writeText(text).then(() => {
                 const orig = btn.innerText;
                 btn.innerText = "Kimásolva!";
@@ -590,7 +613,7 @@ ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg e
             }
         }
 
-        // Keresés a blokkok között
+        // Keresés a feladatok között
         function filterBlocks() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             document.querySelectorAll('.searchable').forEach(block => {
