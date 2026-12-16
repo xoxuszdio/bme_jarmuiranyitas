@@ -87,7 +87,7 @@
             padding: 0;
         }
 
-        /* Szekció és alfejezet címek (vonal nélkül, pont mint a TÁMOP jegyzetben) */
+        /* Szekció és alfejezet címek */
         h2.section-title {
             font-size: 18px;
             font-weight: bold;
@@ -107,10 +107,11 @@
             margin: 18px 0 6px 0;
         }
 
-        /* DocBook Tartalomjegyzék (keret nélküli, klasszikus behúzott lista) */
+        /* DocBook Tartalomjegyzék (keret nélküli, többszintű behúzott lista) */
         .toc {
-            margin: 10px 0 26px 0;
+            margin: 10px 0 28px 0;
             font-size: 13px;
+            line-height: 1.45;
         }
         .toc-title {
             font-weight: bold;
@@ -129,7 +130,7 @@
             padding-left: 26px;
         }
         .toc li {
-            margin: 2px 0;
+            margin: 1px 0;
         }
 
         /* Dőlt alcímek (pl. Diszkrét időben, Folytonos időben, Megjegyzések:) */
@@ -255,7 +256,7 @@
     <!-- Fő fejezetcím -->
     <h1 class="chapter-title">6. fejezet - Állapottér reprezentáció</h1>
 
-    <!-- Tartalomjegyzék (mogi.bme.hu TÁMOP stílusban) -->
+    <!-- Teljes Tartalomjegyzék (6.1-től 6.5-ig a TÁMOP jegyzet alapján) -->
     <div class="toc" id="tartalom">
         <div class="toc-title">Tartalom</div>
         <ul>
@@ -263,11 +264,25 @@
                 <ul>
                     <li><a href="#sec-6-1-1">6.1.1. Az átviteli függvény pólusainak és a rendszermátrix sajátértékeinek kapcsolata</a></li>
                     <li><a href="#sec-6-1-2">6.1.2. Hasonlósági transzformáció</a></li>
-                    <li><a href="#sec-6-1-3">6.1.3. Az állapottér egyenletek megoldása</a></li>
+                    <li><a href="#sec-6-1-3">6.1.3. Az állapottér egyenletek megoldása</a>
+                        <ul>
+                            <li><a href="#sec-6-1-3-1">6.1.3.1. eAt néhány tulajdonsága</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#sec-6-1-4">6.1.4. Kidolgozott feladatok állapottér egyenletekre és megoldásaikra</a>
                         <ul>
-                            <li><a href="#feladat-2-1">6.1.4.1. Megoldás</a></li>
-                            <li><a href="#feladat-2-2">6.1.4.2. Megoldás</a></li>
+                            <li><a href="#sec-6-1-4-1">6.1.4.1. Megoldás</a></li>
+                            <li><a href="#sec-6-1-4-2">6.1.4.2. Megoldás</a></li>
+                            <li><a href="#sec-6-1-4-3">6.1.4.3. Megoldás</a></li>
+                            <li><a href="#sec-6-1-4-4">6.1.4.4. Megoldás</a></li>
+                            <li><a href="#sec-6-1-4-5">6.1.4.5. Megoldás</a></li>
+                            <li><a href="#sec-6-1-4-6">6.1.4.6. Tömegmátrix</a></li>
+                            <li><a href="#sec-6-1-4-7">6.1.4.7. Csillapítási mátrix</a></li>
+                            <li><a href="#sec-6-1-4-8">6.1.4.8. Merevségi mátrix</a></li>
+                            <li><a href="#sec-6-1-4-9">6.1.4.9. A mátrix együtthatós differenciálegyenlet</a></li>
+                            <li><a href="#sec-6-1-4-10">6.1.4.10. Adatok</a></li>
+                            <li><a href="#sec-6-1-4-11">6.1.4.11. Megoldás Laplace transzformációval</a></li>
+                            <li><a href="#sec-6-1-4-12">6.1.4.12. Állapottér modell</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -276,16 +291,55 @@
                 <ul>
                     <li><a href="#sec-6-2-1">6.2.1. Állapotvisszacsatolás és hatása a rendszer időállandóira</a></li>
                     <li><a href="#sec-6-2-2">6.2.2. Irányíthatósági mátrix</a></li>
-                    <li><a href="#sec-6-2-3">6.2.3. Konstans referenciajel előírása és referenciajel kompenzáció</a></li>
+                    <li><a href="#sec-6-2-3">6.2.3. Konstans referenciajel előírása és referenciajel kompenzáció</a>
+                        <ul>
+                            <li><a href="#sec-6-2-3-1">6.2.3.1. A visszacsatolás hatásának kompenzálása MIMO esetben</a></li>
+                            <li><a href="#sec-6-2-3-2">6.2.3.2. Visszacsatolástól független referenciajel kompenzáció</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec-6-2-4">6.2.4. Állapotvisszacsatolás integráló taggal kiegészítve</a></li>
                     <li><a href="#sec-6-2-5">6.2.5. Megfigyelő (állapotbecslő)</a></li>
+                    <li><a href="#sec-6-2-6">6.2.6. Megfigyelhetőségi mátrix</a></li>
+                    <li><a href="#sec-6-2-7">6.2.7. LTI rendszerek Kálmán-féle felbontása</a></li>
+                    <li><a href="#sec-6-2-8">6.2.8. Megfigyelőre alapozott állapotvisszacsatolás</a></li>
+                    <li><a href="#sec-6-2-9">6.2.9. Kanonikus (diagonális, illetve pszeudo-diagonális) alak</a>
+                        <ul>
+                            <li><a href="#sec-6-2-9-1">6.2.9.1. Szétcsatolás</a></li>
+                        </ul>
+                    </li>
                     <li><a href="#sec-6-2-10">6.2.10. Kidolgozott feladatok az állapotirányításra</a>
                         <ul>
-                            <li><a href="#feladat-2-3">6.2.10.1. Megoldás</a></li>
-                            <li><a href="#feladat-2-4">6.2.10.2. Megoldás</a></li>
+                            <li><a href="#feladat-2-1">6.2.10.1. Megoldás</a></li>
+                            <li><a href="#feladat-2-2">6.2.10.2. Megoldás</a></li>
+                            <li><a href="#feladat-2-3">6.2.10.3. Megoldás</a></li>
+                            <li><a href="#feladat-2-4">6.2.10.4. Megoldás</a></li>
+                            <li><a href="#feladat-2-5">6.2.10.5. Megoldás</a></li>
                         </ul>
                     </li>
                 </ul>
             </li>
+            <li><a href="#sec-6-3">6.3. SISO rendszerek állapotirányítása</a>
+                <ul>
+                    <li><a href="#sec-6-3-1">6.3.1. Állapotvisszacsatolás kanonikus alakban</a></li>
+                    <li><a href="#sec-6-3-2">6.3.2. SISO rendszerek irányíthatósági kanonikus alakja</a></li>
+                    <li><a href="#sec-6-3-3">6.3.3. Pólus áthelyezés irányíthatósági kanonikus alak esetén</a></li>
+                    <li><a href="#sec-6-3-4">6.3.4. Pólus áthelyezés általános alakú LTI SISO rendszer esetén (Ackermann formula)</a></li>
+                    <li><a href="#sec-6-3-5">6.3.5. Megfigyelhetőségi kanonikus alak és a megfigyelőre alapozott állapotvisszacsatolás</a></li>
+                    <li><a href="#sec-6-3-6">6.3.6. Irányíthatósági kanonikus alakban adott SISO rendszer állapotvisszacsatolása integrátorral kiegészítve</a></li>
+                    <li><a href="#sec-6-3-7">6.3.7. Kidolgozott feladatok SISO rendszerek állapotvisszacsatolására</a>
+                        <ul>
+                            <li><a href="#sec-6-3-7-1">6.3.7.1. Megoldás</a></li>
+                            <li><a href="#sec-6-3-7-2">6.3.7.2. Megoldás</a></li>
+                            <li><a href="#sec-6-3-7-3">6.3.7.3. Megoldás</a></li>
+                            <li><a href="#sec-6-3-7-4">6.3.7.4. Megoldás</a></li>
+                            <li><a href="#sec-6-3-7-5">6.3.7.5. Megoldás</a></li>
+                            <li><a href="#sec-6-3-7-6">6.3.7.6. Megoldás</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="#sec-6-4">6.4. Lineáris időben változó rendszerek állapottér egyenletei</a></li>
+            <li><a href="#sec-6-5">6.5. Lineáris változó paraméterű rendszerek állapottér egyenletei</a></li>
         </ul>
     </div>
 
@@ -365,20 +419,10 @@
         <div class="equation-num">(6.6)</div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 6.1.4. KIDOLGOZOTT FELADATOK (2-ES TÍPUSÚ FELADATOK HELYE) -->
-    <!-- ===================================================================== -->
-    <h3 class="subsection-title" id="sec-6-1-4">6.1.4. Kidolgozott feladatok állapottér egyenletekre és megoldásaikra</h3>
-
-    <h4 class="subsubsection-title" id="feladat-2-1">6.1.4.1. Megoldás</h4>
-    <div class="solution-section">
-        <p><em>Ide kerül az 1. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
-    </div>
-
-    <h4 class="subsubsection-title" id="feladat-2-2">6.1.4.2. Megoldás</h4>
-    <div class="solution-section">
-        <p><em>Ide kerül a 2. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
-    </div>
+    <h4 class="subsubsection-title" id="sec-6-1-3-1">6.1.3.1. \(e^{\mathbf{A}t}\) néhány tulajdonsága</h4>
+    <p>
+        Az állapotátmeneti mátrix sorbafejtéssel \(\Phi(t) = e^{\mathbf{A}t} = \mathbf{I} + \mathbf{A}t + \frac{1}{2!}\mathbf{A}^2t^2 + \dots\), továbbá \(\Phi(0) = \mathbf{I}\) és \(\dot{\Phi}(t) = \mathbf{A}e^{\mathbf{A}t}\).
+    </p>
 
     <!-- ===================================================================== -->
     <!-- 6.2. ÁLLAPOTIRÁNYÍTÁS SZEKCIÓ -->
@@ -408,25 +452,68 @@
         <div class="equation-num">(6.8)</div>
     </div>
 
+    <h3 class="subsection-title" id="sec-6-2-4">6.2.4. Állapotvisszacsatolás integráló taggal kiegészítve</h3>
+    <p>
+        Állandósult állapotbeli hiba eltüntetésére a hibajel integrálja (\(z\), ahol \(\dot{z} = r - y\)) új állapotváltozóként kerül bevezetésre a kibővített rendszerben.
+    </p>
+
     <h3 class="subsection-title" id="sec-6-2-5">6.2.5. Megfigyelő (állapotbecslő)</h3>
     <p>
-        Amennyiben nem minden állapotváltozó mérhető közvetlenül, Luenberger-féle állapotmegfigyelő alkalmazható, amelynek hibadinamikáját az \(\mathbf{A} - \mathbf{L}\mathbf{C}\) mátrix sajátértékei határozzák meg (feltétele a teljes megfigyelhetőség: \(\text{rank}(\mathbf{M}_o) = n\)).
+        Amennyiben nem minden állapotváltozó mérhető közvetlenül, Luenberger-féle állapotmegfigyelő alkalmazható: \(\dot{\hat{\mathbf{x}}} = \mathbf{A}\hat{\mathbf{x}} + \mathbf{B}\mathbf{u} + \mathbf{L}(\mathbf{y} - \mathbf{C}\hat{\mathbf{x}})\), amelynek hibadinamikáját az \(\mathbf{A} - \mathbf{L}\mathbf{C}\) mátrix sajátértékei határozzák meg.
+    </p>
+
+    <h3 class="subsection-title" id="sec-6-2-6">6.2.6. Megfigyelhetőségi mátrix</h3>
+    <p>
+        A megfigyelő pólusainak tetszőleges megválasztásához a megfigyelhetőségi mátrixnak teljes rangúnak kell lennie: \(\text{rank}(\mathbf{M}_o) = n\).
     </p>
 
     <!-- ===================================================================== -->
-    <!-- 6.2.10. KIDOLGOZOTT FELADATOK AZ ÁLLAPOTIRÁNYÍTÁSRA -->
+    <!-- 6.2.10. KIDOLGOZOTT FELADATOK AZ ÁLLAPOTIRÁNYÍTÁSRA (2-ES TÍPUSÚ FELADATOK) -->
     <!-- ===================================================================== -->
     <h3 class="subsection-title" id="sec-6-2-10">6.2.10. Kidolgozott feladatok az állapotirányításra</h3>
 
-    <h4 class="subsubsection-title" id="feladat-2-3">6.2.10.1. Megoldás</h4>
+    <h4 class="subsubsection-title" id="feladat-2-1">6.2.10.1. Megoldás</h4>
     <div class="solution-section">
-        <p><em>Ide kerül a 3. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
+        <p><em>Ide kerül az 1. kidolgozott 2-es típusú feladat.</em></p>
     </div>
 
-    <h4 class="subsubsection-title" id="feladat-2-4">6.2.10.2. Megoldás</h4>
+    <h4 class="subsubsection-title" id="feladat-2-2">6.2.10.2. Megoldás</h4>
     <div class="solution-section">
-        <p><em>Ide kerül a 4. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
+        <p><em>Ide kerül a 2. kidolgozott 2-es típusú feladat.</em></p>
     </div>
+
+    <h4 class="subsubsection-title" id="feladat-2-3">6.2.10.3. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül a 3. kidolgozott 2-es típusú feladat.</em></p>
+    </div>
+
+    <h4 class="subsubsection-title" id="feladat-2-4">6.2.10.4. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül a 4. kidolgozott 2-es típusú feladat.</em></p>
+    </div>
+
+    <h4 class="subsubsection-title" id="feladat-2-5">6.2.10.5. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül az 5. kidolgozott 2-es típusú feladat.</em></p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6.3–6.5. TOVÁBBI FEJEZETEK -->
+    <!-- ===================================================================== -->
+    <h2 class="section-title" id="sec-6-3">6.3. SISO rendszerek állapotirányítása</h2>
+    <p>
+        Egybemenetű-egykimenetű (SISO) lineáris időinvariáns rendszerek pólusáthelyezése Ackermann-formulával (\(\mathbf{K} = \mathbf{e}_n^T \mathbf{M}_i^{-1} \varphi_z(\mathbf{A})\)) vagy MATLAB-ban az <code>acker(A, B, P)</code>, illetve <code>place(A, B, P)</code> függvénnyel számítható.
+    </p>
+
+    <h2 class="section-title" id="sec-6-4">6.4. Lineáris időben változó rendszerek állapottér egyenletei</h2>
+    <p>
+        Időben változó paraméterű rendszerek esetén a rendszermátrixok az idő függvényei: \(\dot{\mathbf{x}}(t) = \mathbf{A}(t)\mathbf{x}(t) + \mathbf{B}(t)\mathbf{u}(t)\).
+    </p>
+
+    <h2 class="section-title" id="sec-6-5">6.5. Lineáris változó paraméterű rendszerek állapottér egyenletei</h2>
+    <p>
+        LPV (Linear Parameter-Varying) rendszerek esetén az állapotmátrixok egy mérhető ütemező paramétervektor (\(\boldsymbol{\rho}(t)\)) függvényében változnak.
+    </p>
 
     <!-- Alsó navigációs sáv -->
     <div class="navfooter">
