@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Járműirányítás I. – 1-es típusfeladatok – VIK Wiki</title>
+    <title>Járműirányítás I. – Rendszermodellezés és átviteli függvények – VIK Wiki</title>
     <link rel="icon" type="image/png" href="favicon.png">
 
     <!-- Matekos képletek megjelenítéséhez (MathJax) -->
@@ -373,12 +373,12 @@
             <div class="nav-box">
                 <h3>Navigáció</h3>
                 <ul>
-                    <li><a href="index.html">1-es típus (VIK Wiki)</a></li>
-                    <li><a href="mogi.html">2-es típus (MOGI)</a></li>
-                    <li><a href="#feladat-1">1. gyakorló feladat</a></li>
-                    <li><a href="#feladat-2">2. gyakorló feladat</a></li>
-                    <li><a href="#feladat-3">3. gyakorló feladat</a></li>
-                    <li><a href="#feladat-4">4. gyakorló feladat</a></li>
+                    <li><a href="index.html">Kezdőlap</a></li>
+                    <li><a href="mogi.html">Állapottér tervezés</a></li>
+                    <li><a href="#feladat-1">1. példafeladat</a></li>
+                    <li><a href="#feladat-2">2. példafeladat</a></li>
+                    <li><a href="#feladat-3">3. példafeladat</a></li>
+                    <li><a href="#feladat-4">4. példafeladat</a></li>
                 </ul>
             </div>
 
@@ -388,7 +388,7 @@
                     <li><a href="index.html">Járműmérnöki BSc</a></li>
                     <li><a href="index.html">Mechatronika spec.</a></li>
                     <li><a href="index.html">Járműirányítás I.</a></li>
-                    <li><a href="mogi.html">Állapottér tervezés</a></li>
+                    <li><a href="mogi.html">Irányítástechnika</a></li>
                 </ul>
             </div>
 
@@ -405,13 +405,13 @@
 
         <!-- Középső szócikk tartalom -->
         <main class="main-content">
-            <h1 class="page-title">Járműirányítás I. – 1-es típusfeladatok (Átviteli függvény, Pólus-zérus, Simulink)</h1>
+            <h1 class="page-title">Járműirányítás I. – Rendszermodellezés és átviteli függvények</h1>
             <div class="subtitle">A VIK Wikiből</div>
 
             <div class="wiki-tabs">
                 <div class="tab-group">
-                    <a href="index.html" class="tab active">📄 Szócikk (1-es típus)</a>
-                    <a href="mogi.html" class="tab">💬 2-es típusú anyag (MOGI)</a>
+                    <a href="index.html" class="tab active">📄 Szócikk</a>
+                    <a href="mogi.html" class="tab">💬 Állapottér tervezés</a>
                 </div>
                 <div class="tab-group">
                     <a href="#feladat-1" class="tab">[ ] Lapforrás</a>
@@ -430,30 +430,29 @@
                     <button class="toc-toggle" onclick="toggleToc(this)">elrejtés</button>
                 </div>
                 <ul class="toc-list" id="tocList">
-                    <li><a href="#feladat-1"><span class="toc-num">1</span> 1. gyakorló feladat – Kéttömegű lengőrendszer (m₁, m₂, k, b)</a></li>
-                    <li><a href="#feladat-2"><span class="toc-num">2</span> 2. gyakorló feladat – (következő 1-es típus)</a></li>
-                    <li><a href="#feladat-3"><span class="toc-num">3</span> 3. gyakorló feladat – (következő 1-es típus)</a></li>
-                    <li><a href="#feladat-4"><span class="toc-num">4</span> 4. gyakorló feladat – (következő 1-es típus)</a></li>
+                    <li><a href="#feladat-1"><span class="toc-num">1</span> 1. példafeladat – Kéttömegű mechanikai lengőrendszer</a></li>
+                    <li><a href="#feladat-2"><span class="toc-num">2</span> 2. példafeladat – Csatolt elsőrendű dinamikai rendszer</a></li>
+                    <li><a href="#feladat-3"><span class="toc-num">3</span> 3. példafeladat – (következő feladat)</a></li>
+                    <li><a href="#feladat-4"><span class="toc-num">4</span> 4. példafeladat – (következő feladat)</a></li>
                 </ul>
             </div>
 
             <!-- ===================================================================== -->
-            <!-- 1. GYAKORLÓ FELADAT BLOKK -->
+            <!-- 1. PÉLDAFELADAT BLOKK -->
             <!-- ===================================================================== -->
-            <h2 class="section-heading" id="feladat-1">1. gyakorló feladat – Kéttömegű mechanikai lengőrendszer</h2>
+            <h2 class="section-heading" id="feladat-1">1. példafeladat – Kéttömegű mechanikai lengőrendszer</h2>
 
             <div class="task-card searchable">
                 <div class="task-card-header">
-                    <span>1. gyakorló feladat – Teljes kidolgozás (Papíros levezetés + Kommentezett MATLAB + Simulink)</span>
+                    <span>1. kidolgozott példa – Differenciálegyenletek, átviteli függvény, pólus-zérus térkép és Simulink</span>
                 </div>
                 <div class="task-card-body">
 
-                    <!-- Kicsi, diszkrét feladatábra -->
-                    <div class="wiki-figure" onerror="this.style.display='none'">
+                    <div class="wiki-figure">
                         <a href="pelda_1_feladat.png" target="_blank" title="Kattints a nagyításhoz">
-                            <img src="pelda_1_feladat.png" alt="1. gyakorló feladat" onerror="this.parentElement.parentElement.style.display='none'">
+                            <img src="pelda_1_feladat.png" alt="1. példafeladat" onerror="this.parentElement.parentElement.style.display='none'">
                         </a>
-                        <div class="wiki-caption">1.1. ábra (kattints a nagyításhoz)</div>
+                        <div class="wiki-caption">1.1. ábra (nagyítás kattintással)</div>
                     </div>
 
                     <h3 class="sub-heading">1. Mozgásegyenletek felírása (Newton II. törvénye: \(\sum F = m \cdot a\))</h3>
@@ -464,7 +463,7 @@
                         $$m_2 \ddot{x}_2 = k(x_1 - x_2) + b(\dot{x}_1 - \dot{x}_2)$$
                     </div>
 
-                    <h3 class="sub-heading">2. Laplace-transzformáció és az átviteli függvény (papíron)</h3>
+                    <h3 class="sub-heading">2. Laplace-transzformáció és az átviteli függvény</h3>
                     <p>Laplace-transzformáció zérus kezdeti feltételekkel (\(\dot{x} \to sX(s)\), \(\ddot{x} \to s^2X(s)\)) és rendezés \(X_1(s), X_2(s)\) szerint:</p>
                     <div class="math-box">
                         $$(m_1 s^2 + bs + k)X_1(s) - (bs + k)X_2(s) = F(s)$$
@@ -482,16 +481,15 @@
                         $$W(s) = \frac{X_1(s)}{F(s)} = \frac{m_2 s^2 + bs + k}{m_1 m_2 s^4 + b(m_1 + m_2)s^3 + k(m_1 + m_2)s^2}$$
                     </div>
 
-                    <h3 class="sub-heading">3–5. MATLAB script (soronként felkommentezve ZH-hoz)</h3>
-                    <!-- Csak a MATLAB kód doboza, tetején a Másolás gombbal -->
+                    <h3 class="sub-heading">3–5. MATLAB megvalósítás</h3>
                     <div class="matlab-box">
                         <div class="matlab-box-header">
-                            <span>MATLAB kód (1. feladat)</span>
+                            <span>MATLAB script</span>
                             <button class="copy-btn" onclick="copyCodeOnly('matlab-1', this)">Másolás</button>
                         </div>
                         <pre><code id="matlab-1" class="language-matlab">clear; clc; close all;              % Munkaterület (Workspace), parancsablak és nyitott ábrák törlése
 
-%% 3. feladat: Rendszerparaméterek és az átviteli függvény objektum létrehozasa
+%% 3. feladat: Rendszerparaméterek és az átviteli függvény objektum létrehozása
 m1 = 1;                             % Első test tömege [kg]
 m2 = 0.5;                           % Második test tömege [kg]
 b  = 0.1;                           % Viszkózus csillapítási tényező [Ns/m]
@@ -522,7 +520,7 @@ xlabel('Idő [s]');                  % Vízszintes tengely felirata
 ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg elmozdulása)</code></pre>
                     </div>
 
-                    <h3 class="sub-heading">4. feladat papíros része (Tranziens függvény felírása a pólusokból)</h3>
+                    <h3 class="sub-heading">4. Pólusok, zérusok és tranziens függvény</h3>
                     <div class="math-box">
                         <ul>
                             <li><strong>Pólusok:</strong> \(p_{1,2} = 0\) (kétszeres pólus az origóban), \(p_{3,4} \approx -0{,}15 \pm 5{,}4752j\)</li>
@@ -549,41 +547,129 @@ ylabel('x_1 [m]');                  % Függőleges tengely felirata (m1 tömeg e
             </div>
 
             <!-- ===================================================================== -->
-            <!-- 2. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- 2. PÉLDAFELADAT BLOKK -->
             <!-- ===================================================================== -->
-            <h2 class="section-heading" id="feladat-2">2. gyakorló feladat</h2>
+            <h2 class="section-heading" id="feladat-2">2. példafeladat – Csatolt elsőrendű dinamikai rendszer</h2>
             <div class="task-card searchable">
                 <div class="task-card-header">
-                    <span>2. gyakorló feladat – Teljes kidolgozás</span>
+                    <span>2. kidolgozott példa – Átviteli függvények, Bode-diagram, stabilitás és időtartományi válaszok</span>
                 </div>
                 <div class="task-card-body">
-                    <p><em>Ide kerül a 2. gyakorló feladat anyaga, amint elküldöd.</em></p>
+
+                    <div class="wiki-figure">
+                        <a href="zh_pelda_feladat.png" target="_blank" title="Kattints a nagyításhoz">
+                            <img src="zh_pelda_feladat.png" alt="2. példafeladat" onerror="this.parentElement.parentElement.style.display='none'">
+                        </a>
+                        <div class="wiki-caption">2.1. ábra (nagyítás kattintással)</div>
+                    </div>
+
+                    <h3 class="sub-heading">1(a) Átviteli függvények paraméteres alakban</h3>
+                    <p>Laplace-transzformáció (zérus kezdeti feltételekkel: \(\dot{y}_1 \to sY_1(s)\), \(\dot{y}_2 \to sY_2(s)\)) és rendezés \(Y_1(s), Y_2(s)\) szerint:</p>
+                    <div class="math-box">
+                        $$(m_1 s + b)Y_1(s) = bY_2(s)$$
+                        $$(m_2 s + b)Y_2(s) = bY_1(s) + U(s)$$
+                    </div>
+                    <p>\(Y_2(s)\) kifejezése az \(U(s)\) nélküli első egyenletből és behelyettesítése a másodikba:</p>
+                    <div class="math-box">
+                        $$Y_2(s) = \frac{m_1 s + b}{b} Y_1(s)$$
+                        $$\left[ \frac{(m_2 s + b)(m_1 s + b)}{b} - b \right] Y_1(s) = U(s) \qquad / \cdot b$$
+                    </div>
+                    <p>Zárójelfelbontás és egyszerűsítés (a \(b^2\) tagok kiesnek):</p>
+                    <div class="math-box">
+                        $$\left[ m_1 m_2 s^2 + b(m_1 + m_2)s + b^2 - b^2 \right] Y_1(s) = bU(s)$$
+                        <p><strong>A keresett \(W_1(s) = \frac{Y_1(s)}{U(s)}\) és \(W_2(s) = \frac{Y_2(s)}{U(s)}\) átviteli függvények:</strong></p>
+                        $$W_1(s) = \frac{Y_1(s)}{U(s)} = \frac{b}{m_1 m_2 s^2 + b(m_1 + m_2)s}$$
+                        $$W_2(s) = \frac{Y_2(s)}{U(s)} = \frac{m_1 s + b}{b} W_1(s) = \frac{m_1 s + b}{m_1 m_2 s^2 + b(m_1 + m_2)s}$$
+                    </div>
+
+                    <h3 class="sub-heading">1(b)–1(d) MATLAB megvalósítás</h3>
+                    <div class="matlab-box">
+                        <div class="matlab-box-header">
+                            <span>MATLAB script</span>
+                            <button class="copy-btn" onclick="copyCodeOnly('matlab-2', this)">Másolás</button>
+                        </div>
+                        <pre><code id="matlab-2" class="language-matlab">clear; clc; close all;              % Munkaterület, parancsablak és nyitott ábrák törlése
+
+%% 1(b) feladat: Paraméterek, átviteli függvények (tf) és Bode-diagramok
+m1 = 10;                            % Első tömeg paraméter
+m2 = 150;                           % Második tömeg paraméter
+b  = 30;                            % Csillapítási tényező
+
+s = tf('s');                        % Laplace-operátor ('s') definiálása
+% Két átviteli függvény felírása (pontosvessző nélkül kiírja a Command Window-ba):
+W1 = b / (m1*m2*s^2 + b*(m1 + m2)*s)
+W2 = (m1*s + b) / (m1*m2*s^2 + b*(m1 + m2)*s)
+
+figure;                             % Új ablak nyitása a Bode-diagramnak
+bode(W1, W2);                       % Mindkét rendszer amplitúdó- és fáziskarakterisztikája egy ábrán
+grid on;                            % Rácsvonalak bekapcsolása
+legend('W_1(s)', 'W_2(s)');         % Jelmagyarázat a két görbéhez
+title('W_1(s) és W_2(s) Bode-diagramja');
+
+%% 1(c) feladat: Pólusok és zérusok meghatározása
+p1 = pole(W1)                       % W1 nevezőjének gyökei (pólusok)
+z1 = zero(W1)                       % W1 számlálójának gyökei (nincs zérus -> üres vektor [])
+
+p2 = pole(W2)                       % W2 pólusai (megegyeznek W1 pólusaival)
+z2 = zero(W2)                       % W2 zérusa (10*s + 30 = 0 -> s = -3)
+
+%% 1(d) feladat: Impulzus- és ugrásválasz közös grafikonon, mentés .png-be
+t = 0:0.01:5;                       % Idővektor definiálása 0-tól 5 másodpercig, 0.01 s lépésközzel
+
+y_imp1  = impulse(W1, t);           % W1 impulzusválasza a megadott időpontokban
+y_imp2  = impulse(W2, t);           % W2 impulzusválasza
+y_step1 = step(W1, t);              % W1 egységugrás-válasza
+y_step2 = step(W2, t);              % W2 egységugrás-válasza
+
+fig = figure;                       % Új ablak létrehozása és hivatkozás mentése (fig)
+plot(t, y_imp1, t, y_imp2, t, y_step1, t, y_step2); % Négy görbe kirajzolása egy közös grafikonra
+grid on;                            % Rácsvonalak bekapcsolása
+legend('W1 impulzus', 'W2 impulzus', 'W1 ugrás', 'W2 ugrás', 'Location', 'northwest');
+title('Impulzus- és ugrásválasz');
+xlabel('Idő [s]');                  % Vízszintes tengely felirata
+ylabel('Amplitúdó');                % Függőleges tengely felirata
+
+saveas(fig, 'valaszfuggvenyek.png'); % Az elkészült grafikon mentése .png fájlba a munkakönyvtárba</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">1(c) Pólusok, zérusok, stabilitás és tranziens függvény</h3>
+                    <div class="math-box">
+                        <ul>
+                            <li><strong>Pólusok (\(1500s^2 + 4800s = 0\) gyökei):</strong> mindkét átviteli függvényre \(p_1 = 0\) és \(p_2 = -3{,}2\)</li>
+                            <li><strong>Zérusok:</strong> \(W_1(s)\)-nek nincs zérusa (<code>[]</code>), \(W_2(s)\)-nek (\(10s + 30 = 0\)) \(z_1 = -3\)</li>
+                            <li><strong>Stabilitás:</strong> A rendszer <strong>határesetben stabilis (marginálisan stabilis)</strong>, mert nincs jobb félsíki pólusa, van egy negatív valós pólusa (\(p_2 = -3{,}2 &lt; 0\)), valamint egy egyszeres pólusa az origóban (\(p_1 = 0\), integrátor tag, ami miatt egységugrásra a kimenet minden határon túl növekszik).</li>
+                        </ul>
+                        <p><strong>Tranziens függvény általános alakja:</strong></p>
+                        $$y_{\text{tr}}(t) = c_1 e^{0\cdot t} + c_2 e^{-3{,}2t} = c_1 + c_2 e^{-3{,}2t} \qquad (c_1, c_2 \in \mathbb{R})$$
+                        <p><em>(Paraméteresen: \(y_{\text{tr}}(t) = c_1 + c_2 e^{-\frac{b(m_1 + m_2)}{m_1 m_2}t}\))</em></p>
+                    </div>
+
                 </div>
             </div>
 
             <!-- ===================================================================== -->
-            <!-- 3. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- 3. PÉLDAFELADAT BLOKK (HELYŐRZŐ) -->
             <!-- ===================================================================== -->
-            <h2 class="section-heading" id="feladat-3">3. gyakorló feladat</h2>
+            <h2 class="section-heading" id="feladat-3">3. példafeladat</h2>
             <div class="task-card searchable">
                 <div class="task-card-header">
-                    <span>3. gyakorló feladat – Teljes kidolgozás</span>
+                    <span>3. kidolgozott példa</span>
                 </div>
                 <div class="task-card-body">
-                    <p><em>Ide kerül a 3. gyakorló feladat anyaga, amint elküldöd.</em></p>
+                    <p><em>Ide kerül a 3. feladat kidolgozása.</em></p>
                 </div>
             </div>
 
             <!-- ===================================================================== -->
-            <!-- 4. GYAKORLÓ FELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- 4. PÉLDAFELADAT BLOKK (HELYŐRZŐ) -->
             <!-- ===================================================================== -->
-            <h2 class="section-heading" id="feladat-4">4. gyakorló feladat</h2>
+            <h2 class="section-heading" id="feladat-4">4. példafeladat</h2>
             <div class="task-card searchable">
                 <div class="task-card-header">
-                    <span>4. gyakorló feladat – Teljes kidolgozás</span>
+                    <span>4. kidolgozott példa</span>
                 </div>
                 <div class="task-card-body">
-                    <p><em>Ide kerül a 4. gyakorló feladat anyaga, amint elküldöd.</em></p>
+                    <p><em>Ide kerül a 4. feladat kidolgozása.</em></p>
                 </div>
             </div>
 
