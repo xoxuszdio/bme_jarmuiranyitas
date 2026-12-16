@@ -168,6 +168,12 @@
         }
 
         /* Kicsi, diszkrét feladatábra */
+        .mogi-figure-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 6px 0 12px 0;
+        }
         .mogi-figure {
             display: inline-block;
             text-align: center;
@@ -175,6 +181,9 @@
             border: 1px solid #dddddd;
             padding: 5px;
             margin: 6px 0 12px 0;
+        }
+        .mogi-figure-row .mogi-figure {
+            margin: 0;
         }
         .mogi-figure img {
             max-width: 220px;
@@ -256,7 +265,7 @@
     <!-- Fő fejezetcím -->
     <h1 class="chapter-title">6. fejezet - Állapottér reprezentáció</h1>
 
-    <!-- Teljes Tartalomjegyzék (6.1-től 6.5-ig a TÁMOP jegyzet alapján) -->
+    <!-- Teljes Tartalomjegyzék (6.1-től 6.5-ig) -->
     <div class="toc" id="tartalom">
         <div class="toc-title">Tartalom</div>
         <ul>
@@ -344,7 +353,13 @@
                     <li><a href="#sec-6-4-2">6.4.2. MATLAB Function kód, blokkbeállítások és bekötés</a></li>
                 </ul>
             </li>
-            <li><a href="#sec-6-5">6.5. Lineáris változó paraméterű rendszerek állapottér egyenletei</a></li>
+            <li><a href="#sec-6-5">6.5. Komplex járműmodell (nemlineáris bicikli modell) Simulink szimulációja</a>
+                <ul>
+                    <li><a href="#sec-6-5-1">6.5.1. Mozgásegyenletek és a 4 modul összefüggései</a></li>
+                    <li><a href="#sec-6-5-2">6.5.2. Szükséges Simulink blokkok és MATLAB Function kódok</a></li>
+                    <li><a href="#sec-6-5-3">6.5.3. Blokkbeállítások, bekötés és szimuláció</a></li>
+                </ul>
+            </li>
         </ul>
     </div>
 
@@ -839,12 +854,191 @@ end</code></pre>
     </ol>
 
     <!-- ===================================================================== -->
-    <!-- 6.5. TOVÁBBI FEJEZET -->
+    <!-- 6.5. KOMPLEX JÁRMŰMODELL (4. GYAKORLÓ FELADAT) -->
     <!-- ===================================================================== -->
-    <h2 class="section-title" id="sec-6-5">6.5. Lineáris változó paraméterű rendszerek állapottér egyenletei</h2>
-    <p>
-        LPV (Linear Parameter-Varying) rendszerek esetén az állapotmátrixok egy mérhető ütemező paramétervektor (\(\boldsymbol{\rho}(t)\)) függvényében változnak.
-    </p>
+    <h2 class="section-title" id="sec-6-5">6.5. Komplex járműmodell (nemlineáris bicikli modell) Simulink szimulációja</h2>
+
+    <div class="mogi-figure-row">
+        <div class="mogi-figure">
+            <a href="pelda_4_feladat.png" target="_blank" title="Kattints a nagyításhoz">
+                <img src="pelda_4_feladat.png" alt="4. gyakorló feladat - Komplex járműmodell" onerror="this.parentElement.parentElement.style.display='none'">
+            </a>
+            <div class="mogi-caption">6-4a. ábra (nagyítás kattintással)</div>
+        </div>
+        <div class="mogi-figure">
+            <a href="pelda_4.2_feladat.png" target="_blank" title="Kattints a nagyításhoz">
+                <img src="pelda_4.2_feladat.png" alt="4. gyakorló feladat - Megjegyzések" onerror="this.parentElement.parentElement.style.display='none'">
+            </a>
+            <div class="mogi-caption">6-4b. ábra (nagyítás kattintással)</div>
+        </div>
+    </div>
+
+    <h3 class="subsection-title" id="sec-6-5-1">6.5.1. Mozgásegyenletek és a 4 modul összefüggései</h3>
+
+    <p><strong>A) Járműtest dinamika és légellenállás:</strong> Az első deriváltakra (\(\dot{\mathbf{x}} = [\dot{v}_x,\ \dot{v}_y,\ \dot{\omega}]^T\)) rendezve, a légellenállással (\(F_{\text{air}} = -v_x^2 \operatorname{sign}(v_x)\)) kiegészítve:</p>
+    <div class="equation-row">
+        <div class="equation-math">$$\begin{aligned} \dot{v}_x &= \frac{-F_F \sin \delta + F_{\text{drive}} + F_{\text{air}}}{m} + \omega v_y \\ \dot{v}_y &= \frac{F_F \cos \delta + F_R}{m} - \omega v_x \\ \dot{\omega} &= \frac{F_F \cos(\delta) \frac{l}{2} - F_R \frac{l}{2}}{\Theta_z} \end{aligned}$$</div>
+        <div class="equation-num">(6.18)</div>
+    </div>
+
+    <p><strong>B) Kúszási szögek és laterális kerékerők:</strong></p>
+    <div class="equation-row">
+        <div class="equation-math">$$\alpha_F = \operatorname{atan2}\!\left(v_y + \omega\frac{l}{2},\ v_x\right) - \delta, \qquad \alpha_R = \operatorname{atan2}\!\left(v_y - \omega\frac{l}{2},\ v_x\right)$$</div>
+        <div class="equation-num">(6.19)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$F_F = -15\frac{mg}{2}\alpha_F, \qquad F_R = -15\frac{mg}{2}\alpha_R$$</div>
+        <div class="equation-num">(6.20)</div>
+    </div>
+
+    <p><strong>C) Longitudinális dinamika (hajtás és fék):</strong> Ha \(r_{\text{break}} &gt; 0\), csak a fék hat (\(F_{\text{drive}} = -18000\,r_{\text{break}}\), \(P_{\text{drive}} = 0\)). Egyébként (\(r_{\text{break}} = 0\)) a teljesítménykorlátból (\(P_{\max} = 20\,v_x\text{ kW}\), ha \(v_x &lt; 10\text{ m/s}\), különben \(200\text{ kW}\)) számoljuk a teljesítményt és az erőt:</p>
+    <div class="equation-row">
+        <div class="equation-math">$$P_{\text{drive}} = P_{\max} \cdot r_{\text{gas}}, \qquad F_{\text{drive}} = \frac{P_{\text{drive}}}{v_x}$$</div>
+        <div class="equation-num">(6.21)</div>
+    </div>
+
+    <p><strong>D) Globális koordináta-transzformáció:</strong></p>
+    <div class="equation-row">
+        <div class="equation-math">$$\begin{aligned} \dot{X} &= v_x \cos\psi - v_y \sin\psi \\ \dot{Y} &= v_x \sin\psi + v_y \cos\psi \\ \dot{\psi} &= \omega \end{aligned}$$</div>
+        <div class="equation-num">(6.22)</div>
+    </div>
+
+    <h3 class="subsection-title" id="sec-6-5-2">6.5.2. Szükséges Simulink blokkok és MATLAB Function kódok</h3>
+
+    <div class="italic-sub">Szükséges Simulink blokkok (14 db)</div>
+    <ul>
+        <li><strong>4 db MATLAB Function:</strong> a 4 modulhoz (<code>Longitudinal</code>, <code>Tire_Forces</code>, <code>Veh_Model</code>, <code>Glob_coord</code>)</li>
+        <li><strong>2 db Integrator:</strong> lokális állapotvektorhoz (\(\mathbf{x} = [v_x; v_y; \omega]\)) és globális helyzetvektorhoz (\(\mathbf{X} = [X; Y; \psi]\))</li>
+        <li><strong>3 db Step:</strong> a bemenetekhez (\(\delta\) kormányszög, \(r_{\text{gas}}\) gázpedál, \(r_{\text{break}}\) fékpedál)</li>
+        <li><strong>1 db Demux (3 kimenetű):</strong> a lokális állapotvektorból a \(v_x\) jel kiválasztásához</li>
+        <li><strong>1 db XY Graph + 3 db Scope:</strong> a pálya \((X, Y)\), illetve a \(v_x\), \(F_{\text{drive}}\) és \(P_{\text{drive}}\) ábrázolásához</li>
+    </ul>
+
+    <p><strong>A) <code>Longitudinal</code> (4. modul – hajtóerő és teljesítmény):</strong></p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Longitudinal MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-6', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-6" class="language-matlab">function [F_drive, P_drive] = Longitudinal(r_gas, r_break, vx)
+    % Ha a fékpedál nincs lenyomva, csak a fék működik (elsőbbség)
+    if r_break > 0
+        F_drive = -18000 * r_break;     % fékerő [N] (vx > 0 mellett lassít)
+        P_drive = 0;                    % leadott motorteljesítmény [W]
+    else
+        % Maximális teljesítmény sebességfüggő korlátja [W]
+        if vx < 10
+            P_max   = 20e3 * vx;
+            P_drive = P_max * r_gas;
+            F_drive = 20e3 * r_gas;     % P_drive / vx egyszerűsítve (elkerüli a 0/0-t)
+        else
+            P_max   = 200e3;
+            P_drive = P_max * r_gas;
+            F_drive = P_drive / vx;     % hajtóerő [N]
+        end
+    end
+end</code></pre>
+    </div>
+
+    <p><strong>B) <code>Tire_Forces</code> (3. modul – kúszási szögek és kerékerők):</strong></p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Tire_Forces MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-7', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-7" class="language-matlab">function [F_F, F_R] = Tire_Forces(delta, state)
+    % Rögzített paraméterek
+    m = 1500; l = 2.5; g = 9.81;
+
+    % Állapotok kiolvasása: [vx; vy; omega]
+    vx    = state(1);
+    vy    = state(2);
+    omega = state(3);
+
+    % Kúszási szögek (atan2) és oldalirányú kerékerők [N]
+    alpha_F = atan2(vy + omega * (l / 2), vx) - delta;
+    alpha_R = atan2(vy - omega * (l / 2), vx);
+
+    F_F = -15 * (m * g / 2) * alpha_F;
+    F_R = -15 * (m * g / 2) * alpha_R;
+end</code></pre>
+    </div>
+
+    <p><strong>C) <code>Veh_Model</code> (1. modul – járműtest dinamika):</strong></p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Veh_Model MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-8', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-8" class="language-matlab">function dxdt = Veh_Model(delta, state, F_drive, F_F, F_R)
+    % Rögzített paraméterek
+    m = 1500; theta_z = 2500; l = 2.5;
+
+    % Állapotok kiolvasása
+    vx    = state(1);
+    vy    = state(2);
+    omega = state(3);
+
+    % Légellenállás [N]
+    F_air = -vx^2 * sign(vx);
+
+    % Állapotderiváltak: [dvx; dvy; domega]
+    dxdt = [ (-F_F * sin(delta) + F_drive + F_air) / m + omega * vy;
+             (F_F * cos(delta) + F_R) / m - omega * vx;
+             (F_F * cos(delta) * (l / 2) - F_R * (l / 2)) / theta_z ];
+end</code></pre>
+    </div>
+
+    <p><strong>D) <code>Glob_coord</code> (2. modul – globális koordináták):</strong></p>
+    <div class="programlisting-box">
+        <div class="program-header">
+            <span>Glob_coord MATLAB Function</span>
+            <button class="copy-btn" onclick="copyCodeOnly('mogi-code-9', this)">Másolás</button>
+        </div>
+        <pre><code id="mogi-code-9" class="language-matlab">function dXdt = Glob_coord(state, glob_state)
+    % Lokális sebességek és globális legyezőszög (psi)
+    vx    = state(1);
+    vy    = state(2);
+    omega = state(3);
+    psi   = glob_state(3);
+
+    % Globális sebességállapot: [dX; dY; dpsi]
+    dXdt = [ vx * cos(psi) - vy * sin(psi);
+             vx * sin(psi) + vy * cos(psi);
+             omega ];
+end</code></pre>
+    </div>
+
+    <h3 class="subsection-title" id="sec-6-5-3">6.5.3. Blokkbeállítások, bekötés és szimuláció</h3>
+
+    <p><strong>E) Többi blokk paraméterei:</strong></p>
+    <ul>
+        <li><strong>Integrator (lokális \(\mathbf{x}\)):</strong> <code>Initial condition = [10;0;0]</code> (pozitív kezdősebesség \(v_x(0) = 10\text{ m/s}\), hogy \(v_x &gt; 0\) maradjon)</li>
+        <li><strong>Integrator1 (globális \(\mathbf{X}\)):</strong> <code>Initial condition = [0;0;0]</code></li>
+        <li><strong>Demux:</strong> <code>Number of outputs = 3</code></li>
+        <li><strong>Step bemenetek (teszteléshez):</strong>
+            <ul>
+                <li><code>Step_delta</code> (\(\delta\)): <code>Step time = 4</code>, <code>Initial value = 0</code> (kötelezően \(0\)!), <code>Final value = 0.02</code> (\(\text{rad}\))</li>
+                <li><code>Step_gas</code> (\(r_{\text{gas}}\)): <code>Step time = 1</code>, <code>Initial value = 0</code>, <code>Final value = 0.5</code></li>
+                <li><code>Step_brake</code> (\(r_{\text{break}}\)): <code>Step time = 7</code>, <code>Initial value = 0</code>, <code>Final value = 0.3</code></li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="italic-sub">Bekötés és futtatás</div>
+    <ol>
+        <li><strong>Bemenetek:</strong> <code>Step_gas</code> \(\rightarrow\) <code>Longitudinal (r_gas)</code>; <code>Step_brake</code> \(\rightarrow\) <code>Longitudinal (r_break)</code>; <code>Step_delta</code> \(\rightarrow\) <code>Tire_Forces (delta)</code> és <code>Veh_Model (delta)</code>.</li>
+        <li><strong>Erők és dinamika:</strong> <code>Longitudinal (F_drive)</code> \(\rightarrow\) <code>Veh_Model (F_drive)</code>; <code>Tire_Forces (F_F, F_R)</code> \(\rightarrow\) <code>Veh_Model (F_F, F_R)</code>.</li>
+        <li><strong>Lokális visszacsatolás:</strong> <code>Veh_Model (dxdt)</code> \(\rightarrow\) <code>Integrator ([10;0;0])</code> \(\rightarrow\) ez a <code>state</code> jel visszamegy a <code>Veh_Model (state)</code>, a <code>Tire_Forces (state)</code>, előre a <code>Glob_coord (state)</code> és a <code>Demux</code> bemenetére.</li>
+        <li><strong>Sebesség-visszacsatolás és grafikonok:</strong>
+            <ul>
+                <li>A <code>Demux</code> 1. kimenete (<code>vx</code>) megy vissza a <code>Longitudinal (vx)</code> bemenetére és az 1. <em>Scope</em>-ra (\(v_x\)).</li>
+                <li><code>Longitudinal (F_drive)</code> \(\rightarrow\) 2. <em>Scope</em>; <code>Longitudinal (P_drive)</code> \(\rightarrow\) 3. <em>Scope</em>.</li>
+                <li><code>Glob_coord (dXdt)</code> \(\rightarrow\) <code>Integrator1 ([0;0;0])</code> \(\rightarrow\) vissza a <code>Glob_coord (glob_state)</code> bemenetére és az <em>XY Graph</em>-ra (\(X, Y\) pálya).</li>
+            </ul>
+        </li>
+        <li><strong>Futtatás:</strong> állítsd a <code>Stop Time</code> értékét <code>10</code>-re (<code>VariableStepAuto</code> solverrel), majd nyomj a <em>Run</em> gombra.</li>
+    </ol>
 
     <!-- Alsó navigációs sáv -->
     <div class="navfooter">
