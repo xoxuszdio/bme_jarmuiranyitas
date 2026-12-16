@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Járműirányítás 1 – Állapottér reprezentáció</title>
+    <title>6. fejezet - Állapottér reprezentáció</title>
     <link rel="icon" type="image/png" href="Képernyőkép 2026-12-12 214806.png">
-    
+
     <!-- Matekos képletek megjelenítéséhez (MathJax) -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
+
     <!-- Kódok színezéséhez (Highlight.js) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/googlecode.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -17,88 +17,105 @@
     <style>
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+
+        /* BME MOGI TÁMOP külső kék háttér és középső fehér DocBook lap */
         body {
+            margin: 0;
+            padding: 0;
+            background-color: #1b436b;
+            background-image: linear-gradient(180deg, #16385a 0%, #215180 280px, #193e63 100%);
             font-family: Arial, Helvetica, "DejaVu Sans", sans-serif;
-            font-size: 14px;
-            line-height: 1.65;
-            color: #1a1a1a;
-            background-color: #ffffff;
-            margin: 0 auto;
-            max-width: 920px;
-            padding: 15px 28px 60px 28px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #111111;
         }
 
-        a { color: #003399; text-decoration: none; }
-        a:hover { text-decoration: underline; color: #001a66; }
+        .docbook-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 14px 36px 60px 36px;
+            min-height: 100vh;
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+        }
 
-        /* Felső és alsó TÁMOP / DocBook navigációs fejléc */
+        a {
+            color: #1d4e89;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #0b2c54;
+        }
+
+        /* Felső és alsó DocBook navigációs sáv (vékony szürke vonallal) */
         .navheader, .navfooter {
             width: 100%;
-            border-bottom: 1px solid #b0c4de;
-            padding: 6px 0;
-            margin-bottom: 22px;
-            font-size: 12px;
-            color: #333;
+            border-bottom: 1px solid #999999;
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+            font-size: 13px;
         }
         .navfooter {
             border-bottom: none;
-            border-top: 1px solid #b0c4de;
-            margin-top: 40px;
-            padding-top: 10px;
+            border-top: 1px solid #999999;
+            padding-top: 8px;
+            margin-top: 44px;
+            margin-bottom: 0;
         }
         .nav-table {
             width: 100%;
             border-collapse: collapse;
         }
         .nav-table th {
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: bold;
-            color: #003366;
+            color: #000000;
+            text-align: center;
             padding-bottom: 4px;
         }
         .nav-left { text-align: left; width: 25%; }
         .nav-center { text-align: center; width: 50%; }
         .nav-right { text-align: right; width: 25%; }
 
-        /* Fejezet- és alfejezetcímek */
+        /* Fő fejezetcím (6. fejezet - Állapottér reprezentáció) */
         h1.chapter-title {
-            font-size: 22px;
+            font-size: 23px;
             font-weight: bold;
-            color: #003366;
-            border-bottom: 2px solid #003366;
-            padding-bottom: 6px;
-            margin-top: 10px;
-            margin-bottom: 18px;
+            color: #2b4c7e;
+            margin: 10px 0 14px 0;
+            padding: 0;
         }
+
+        /* Szekció és alfejezet címek (vonal nélkül, pont mint a TÁMOP jegyzetben) */
         h2.section-title {
             font-size: 18px;
             font-weight: bold;
-            color: #003366;
-            border-bottom: 1px solid #cccccc;
-            padding-bottom: 4px;
-            margin-top: 34px;
-            margin-bottom: 12px;
+            color: #2b4c7e;
+            margin: 28px 0 10px 0;
         }
         h3.subsection-title {
             font-size: 15px;
             font-weight: bold;
-            color: #1f497d;
-            margin-top: 24px;
-            margin-bottom: 10px;
+            color: #2b4c7e;
+            margin: 22px 0 8px 0;
+        }
+        h4.subsubsection-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1d4e89;
+            margin: 18px 0 6px 0;
         }
 
-        /* Tartalomjegyzék (TOC) */
+        /* DocBook Tartalomjegyzék (keret nélküli, klasszikus behúzott lista) */
         .toc {
-            background-color: #f4f7fa;
-            border: 1px solid #d0dce8;
-            padding: 14px 22px;
-            margin-bottom: 28px;
+            margin: 10px 0 26px 0;
+            font-size: 13px;
         }
         .toc-title {
             font-weight: bold;
-            color: #003366;
-            margin-bottom: 8px;
-            font-size: 14px;
+            color: #000000;
+            margin-bottom: 4px;
         }
         .toc ul {
             list-style: none;
@@ -106,288 +123,335 @@
             padding-left: 0;
         }
         .toc ul ul {
-            padding-left: 22px;
-            margin-top: 3px;
-            margin-bottom: 5px;
+            padding-left: 26px;
         }
-        .toc li { margin-bottom: 3px; }
+        .toc ul ul ul {
+            padding-left: 26px;
+        }
+        .toc li {
+            margin: 2px 0;
+        }
 
-        /* Számozott egyenlet sor (DocBook stílus) */
+        /* Dőlt alcímek (pl. Diszkrét időben, Folytonos időben, Megjegyzések:) */
+        .italic-sub {
+            font-style: italic;
+            margin: 10px 0 6px 0;
+            color: #111111;
+        }
+
+        /* Számozott egyenlet sor (DocBook stílus: középen képlet, jobb szélen (6.x)) */
         .equation-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin: 14px 0;
-            padding: 4px 0;
+            margin: 12px 0;
+            padding: 2px 0;
         }
         .equation-math {
             flex-grow: 1;
             text-align: center;
+            overflow-x: auto;
         }
         .equation-num {
-            width: 65px;
+            width: 60px;
             text-align: right;
-            color: #444;
+            color: #222222;
             font-size: 13px;
             flex-shrink: 0;
         }
 
-        /* Megjegyzés / Definíció keret */
-        .note-box {
-            background-color: #f8f9fb;
-            border-left: 4px solid #336699;
-            border-top: 1px solid #e1e6eb;
-            border-right: 1px solid #e1e6eb;
-            border-bottom: 1px solid #e1e6eb;
-            padding: 12px 18px;
-            margin: 18px 0;
-        }
-        .note-title {
-            font-weight: bold;
-            color: #003366;
-            margin-bottom: 4px;
+        /* Kidolgozott feladat blokk */
+        .solution-section {
+            margin: 14px 0 26px 0;
+            padding-left: 2px;
         }
 
-        /* Kidolgozott feladat / MATLAB kód blokk */
+        /* Kicsi, diszkrét feladatábra */
+        .mogi-figure {
+            display: inline-block;
+            text-align: center;
+            background: #f9f9f9;
+            border: 1px solid #dddddd;
+            padding: 5px;
+            margin: 6px 0 12px 0;
+        }
+        .mogi-figure img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .mogi-caption {
+            font-size: 11px;
+            color: #444444;
+            margin-top: 4px;
+        }
+
+        /* MATLAB kódblokk – csak a kód másolható */
         .programlisting-box {
-            margin: 16px 0 26px 0;
+            margin: 12px 0 20px 0;
             border: 1px solid #cccccc;
-            background-color: #f9f9f9;
+            background-color: #f8f8f8;
         }
         .program-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: #eef3f8;
+            background-color: #eeeeee;
             border-bottom: 1px solid #cccccc;
-            padding: 6px 12px;
-            font-size: 13px;
+            padding: 4px 10px;
+            font-size: 12px;
             font-weight: bold;
-            color: #003366;
+            color: #2b4c7e;
         }
         .copy-btn {
             background: #ffffff;
-            border: 1px solid #99b3cc;
-            color: #003366;
-            padding: 2px 10px;
+            border: 1px solid #999999;
+            color: #1d4e89;
+            padding: 1px 9px;
             font-size: 12px;
+            font-weight: bold;
             cursor: pointer;
         }
-        .copy-btn:hover { background: #dce6f2; }
+        .copy-btn:hover {
+            background: #e6eef7;
+        }
         pre {
             margin: 0;
-            padding: 12px 14px;
+            padding: 10px 12px;
             overflow-x: auto;
-            background: #fbfbfb !important;
+            background: #f8f8f8 !important;
         }
         code {
             font-family: "Consolas", "DejaVu Sans Mono", "Courier New", monospace;
             font-size: 13px;
             line-height: 1.5;
         }
+
+        @media (max-width: 800px) {
+            .docbook-container { padding: 14px 18px 40px 18px; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Felső navigációs sáv (BME MOGI TÁMOP stílus) -->
+<div class="docbook-container">
+
+    <!-- Felső navigációs sáv -->
     <div class="navheader">
         <table class="nav-table">
             <tr>
-                <th colspan="3" class="nav-center">Járműirányítás 1 – Elméleti összefoglaló</th>
+                <th colspan="3">6. fejezet - Állapottér reprezentáció</th>
             </tr>
             <tr>
-                <td class="nav-left"><a href="#tartalom">Tartalomjegyzék</a></td>
-                <td class="nav-center"><a href="#elmelet">1. Elméleti alapok</a></td>
-                <td class="nav-right"><a href="#kodok">2. Megoldás &raquo;</a></td>
+                <td class="nav-left"><a href="index.html">Vissza</a></td>
+                <td class="nav-center">&nbsp;</td>
+                <td class="nav-right"><a href="#sec-6-2">Előre</a></td>
             </tr>
         </table>
     </div>
 
     <!-- Fő fejezetcím -->
-    <h1 class="chapter-title">1. fejezet – Állapottér reprezentáció és irányítástechnika</h1>
+    <h1 class="chapter-title">6. fejezet - Állapottér reprezentáció</h1>
 
-    <!-- Tartalomjegyzék -->
+    <!-- Tartalomjegyzék (mogi.bme.hu TÁMOP stílusban) -->
     <div class="toc" id="tartalom">
         <div class="toc-title">Tartalom</div>
         <ul>
-            <li><a href="#sec-1-1">1.1. Lineáris időinvariáns (LTI) rendszerek állapottér egyenletei</a>
+            <li><a href="#sec-6-1">6.1. Lineáris időinvariáns rendszerek állapottér egyenletei</a>
                 <ul>
-                    <li><a href="#sec-1-1-1">1.1.1. Átviteli függvény és pólusok kapcsolata</a></li>
-                    <li><a href="#sec-1-1-2">1.1.2. Állapotvisszacsatolás és pólusáthelyezés</a></li>
+                    <li><a href="#sec-6-1-1">6.1.1. Az átviteli függvény pólusainak és a rendszermátrix sajátértékeinek kapcsolata</a></li>
+                    <li><a href="#sec-6-1-2">6.1.2. Hasonlósági transzformáció</a></li>
+                    <li><a href="#sec-6-1-3">6.1.3. Az állapottér egyenletek megoldása</a></li>
+                    <li><a href="#sec-6-1-4">6.1.4. Kidolgozott feladatok állapottér egyenletekre és megoldásaikra</a>
+                        <ul>
+                            <li><a href="#feladat-2-1">6.1.4.1. Megoldás</a></li>
+                            <li><a href="#feladat-2-2">6.1.4.2. Megoldás</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </li>
-            <li><a href="#kodok">1.2. MLB</a>
+            <li><a href="#sec-6-2">6.2. Állapotirányítás</a>
                 <ul>
-                    <li><a href="#kod-1">1.2.1. Állapottér modell létrehozása, pólusok és irányíthatóság</a></li>
-                    <li><a href="#kod-2">1.2.2. Állapotvisszacsatolás tervezése (Ackermann-formula / place)</a></li>
-                    <li><a href="#kod-3">1.2.3. Megfigyelő (állapotbecslő) és ugrásválasz szimuláció</a></li>
+                    <li><a href="#sec-6-2-1">6.2.1. Állapotvisszacsatolás és hatása a rendszer időállandóira</a></li>
+                    <li><a href="#sec-6-2-2">6.2.2. Irányíthatósági mátrix</a></li>
+                    <li><a href="#sec-6-2-3">6.2.3. Konstans referenciajel előírása és referenciajel kompenzáció</a></li>
+                    <li><a href="#sec-6-2-5">6.2.5. Megfigyelő (állapotbecslő)</a></li>
+                    <li><a href="#sec-6-2-10">6.2.10. Kidolgozott feladatok az állapotirányításra</a>
+                        <ul>
+                            <li><a href="#feladat-2-3">6.2.10.1. Megoldás</a></li>
+                            <li><a href="#feladat-2-4">6.2.10.2. Megoldás</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </li>
         </ul>
     </div>
 
-    <!-- 1. SZEKCIÓ: MATEMATIKA ÉS ELMÉLET -->
-    <div id="elmelet">
-        <h2 class="section-title" id="sec-1-1">1.1. Lineáris időinvariáns (LTI) rendszerek állapottér egyenletei</h2>
-        <p>
-            A folytonos idejű lineáris időinvariáns (LTI) dinamikai rendszerek szokásos állapotváltozós leírása zérus kezdeti feltételek mellett két mátrixegyenlettel adható meg:
-        </p>
+    <!-- ===================================================================== -->
+    <!-- 6.1. ELMÉLETI SZEKCIÓ -->
+    <!-- ===================================================================== -->
+    <h2 class="section-title" id="sec-6-1">6.1. Lineáris időinvariáns rendszerek állapottér egyenletei</h2>
+    <p>
+        A lineáris időinvariáns rendszerek általános rövidítése, az angol név alapján LTI (Linear Time Invariant).
+    </p>
 
-        <div class="equation-row">
-            <div class="equation-math">$$\dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t)$$</div>
-            <div class="equation-num">(1.1)</div>
-        </div>
-        <div class="equation-row">
-            <div class="equation-math">$$\mathbf{y}(t) = \mathbf{C}\mathbf{x}(t) + \mathbf{D}\mathbf{u}(t)$$</div>
-            <div class="equation-num">(1.2)</div>
-        </div>
+    <div class="italic-sub">Diszkrét időben</div>
+    <p>
+        Azt feltételezzük, hogy minden állapotváltozó a következő \(k+1\). időlépésben függ az összes állapotváltozó aktuális (\(k\).) értékeinek lineáris kombinációjától valamint a bemenőjelek aktuális (\(k\).) értékeinek lineáris kombinációjától. Az aktuális kimenőjelet az aktuális állapotváltozók és bemenőjelek lineáris kombinációjaként írjuk fel.
+    </p>
+    <div class="italic-sub">Megjegyzések:</div>
+    <ol>
+        <li>Két mátrixegyenletet írhatunk fel, egyet az állapotváltozókra és egyet a kimenőjelekre.</li>
+        <li>A bemenőjelek, kezdeti értékek és állapotváltozók hatása elkülönítve számolható.</li>
+        <li>Az ARMA modellel ellentétben nincs külön memóriánk a bemenetre és a kimenetre, a kettő összevonva jelentkezik, és így kevesebb memória cellára van szükség.</li>
+        <li>Ha egy jelnek az aktuálissal együtt \(n\) értékét kell figyelembe venni, akkor azt beírjuk \(n\) db cellába. Nem vizsgáljuk, hogy egy memória cellában egy jelnek ténylegesen hány időlépéssel korábbi értéke van, csak azt vizsgáljuk, hogy az aktuális időlépésben mi az adott memória cella tartalma.</li>
+    </ol>
+    <p>
+        Legyen \(\mathbf{x}[k] \in \mathbb{R}^n\) az állapotváltozók oszlopvektora a \(k\)-adik időlépésben, \(\mathbf{u}[k] \in \mathbb{R}^m\) a bemenőjelek oszlopvektora a \(k\)-adik időlépésben, \(\mathbf{y}[k] \in \mathbb{R}^p\) a kimenőjelek oszlopvektora a \(k\)-adik időlépésben. Az LTI rendszer szokásos állapotváltozós alakja diszkrét időben:
+    </p>
 
-        <p>
-            ahol \(\mathbf{x}(t) \in \mathbb{R}^n\) az állapotváltozók oszlopvektora, \(\mathbf{u}(t) \in \mathbb{R}^m\) a bemenetek oszlopvektora, \(\mathbf{y}(t) \in \mathbb{R}^p\) a kimenetek oszlopvektora, míg \(\mathbf{A}\) a rendszermátrix, \(\mathbf{B}\) a bemeneti mátrix, \(\mathbf{C}\) a kimeneti mátrix, \(\mathbf{D}\) pedig az előrecsatolási mátrix.
-        </p>
-
-        <div class="note-box">
-            <div class="note-title">Megjegyzés (Stabilitási feltétel)</div>
-            Folytonos idejű LTI rendszer akkor és csak akkor aszimptotikusan stabilis, ha a rendszermátrix \(\mathbf{A}\) minden sajátértékének valós része szigorúan negatív: \(\text{Re}(\lambda_i) < 0\).
-        </div>
-
-        <h3 class="subsection-title" id="sec-1-1-1">1.1.1. Átviteli függvény és pólusok kapcsolata</h3>
-        <p>
-            Az (1.1) és (1.2) egyenletek Laplace-transzformálásával (zérus kezdeti feltételek mellett) az átviteli függvény mátrix:
-        </p>
-
-        <div class="equation-row">
-            <div class="equation-math">$$\mathbf{W}(s) = \mathbf{C}(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B} + \mathbf{D}$$</div>
-            <div class="equation-num">(1.3)</div>
-        </div>
-
-        <p>
-            Az átviteli függvény pólusai megegyeznek az \(\mathbf{A}\) rendszermátrix sajátértékeivel, amelyek a karakterisztikus egyenletből számíthatók:
-        </p>
-
-        <div class="equation-row">
-            <div class="equation-math">$$\det(s\mathbf{I} - \mathbf{A}) = 0$$</div>
-            <div class="equation-num">(1.4)</div>
-        </div>
-
-        <h3 class="subsection-title" id="sec-1-1-2">1.1.2. Állapotvisszacsatolás és irányíthatóság</h3>
-        <p>
-            Lineáris állapotvisszacsatolás esetén a beavatkozó jelet az \(\mathbf{u}(t) = -\mathbf{K}\mathbf{x}(t) + \mathbf{r}(t)\) törvény szerint képezzük. Ekkor a zárt kör rendszermátrixa \(\mathbf{A}_z = \mathbf{A} - \mathbf{B}\mathbf{K}\) alakú lesz. A pólusok tetszőleges áthelyezhetőségének feltétele, hogy az irányíthatósági mátrix teljes rangú legyen:
-        </p>
-
-        <div class="equation-row">
-            <div class="equation-math">$$\mathbf{M}_i = \begin{bmatrix} \mathbf{B} & \mathbf{A}\mathbf{B} & \mathbf{A}^2\mathbf{B} & \dots & \mathbf{A}^{n-1}\mathbf{B} \end{bmatrix}, \qquad \text{rank}(\mathbf{M}_i) = n$$</div>
-            <div class="equation-num">(1.5)</div>
-        </div>
+    <div class="equation-row">
+        <div class="equation-math">$$\mathbf{x}[k+1] = \mathbf{A}_d\mathbf{x}[k] + \mathbf{B}_d\mathbf{u}[k]$$</div>
+        <div class="equation-num">(6.1)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$\mathbf{y}[k] = \mathbf{C}\mathbf{x}[k] + \mathbf{D}\mathbf{u}[k]$$</div>
+        <div class="equation-num">(6.2)</div>
     </div>
 
-    <!-- 2. SZEKCIÓ: FELTÖLTÖTT / KIDOLGOZOTT KÓDOK ZH-HOZ -->
-    <div id="kodok">
-        <h2 class="section-title">1.2. Kidolgozott MATLAB feladatok (ZH segédlet)</h2>
-        <p>
-            Az alábbi szkriptek soronkénti magyarázattal tartalmazzák a leggyakoribb ZH-feladatok (állapottér modell felírása, stabilitásvizsgálat, pólusáthelyezés, megfigyelő tervezés) megoldását.
-        </p>
+    <div class="italic-sub">Folytonos időben</div>
+    <p>
+        (6.1) lényegét tekintve az állapotváltozókra felírt differenciaegyenlet, amelyet formálisan átírhatunk differenciálegyenletté. (6.2) átírása triviálisan adódik. Természetesen egy valós fizikai rendszernek először a differenciálegyenleteit szoktuk felírni és azt rendezzük át mátrixos formára:
+    </p>
 
-        <!-- 1. kód -->
-        <h3 class="subsection-title" id="kod-1">1.2.1. Állapottér modell létrehozása, pólusok és irányíthatóság vizsgálata</h3>
-        <div class="programlisting-box">
-            <div class="program-header">
-                <span>1. feladat – Alaprendszer elemzése (MATLAB)</span>
-                <button class="copy-btn" onclick="copyCode('code1')">Kód másolása</button>
-            </div>
-            <pre><code id="code1" class="language-matlab">clear; clc; close all;          % Munkaterület, parancsablak és ábrák törlése
+    <div class="equation-row">
+        <div class="equation-math">$$\dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t)$$</div>
+        <div class="equation-num">(6.3)</div>
+    </div>
+    <div class="equation-row">
+        <div class="equation-math">$$\mathbf{y}(t) = \mathbf{C}\mathbf{x}(t) + \mathbf{D}\mathbf{u}(t)$$</div>
+        <div class="equation-num">(6.4)</div>
+    </div>
 
-% 1. Rendszermátrixok definiálása (példa 2. rendű mechanikai rendszerre)
-A = [0 1; -4 -2];               % Rendszermátrix (n x n)
-B = [0; 1];                     % Bemeneti mátrix (n x m)
-C = [1 0];                      % Kimeneti mátrix (p x n)
-D = 0;                          % Előrecsatolási mátrix (általában 0)
+    <p>
+        ahol \(\mathbf{x}(t) \in \mathbb{R}^n\) az állapotváltozók oszlopvektora, \(\mathbf{u}(t) \in \mathbb{R}^m\) a bemenetek oszlopvektora, \(\mathbf{y}(t) \in \mathbb{R}^p\) a kimenetek oszlopvektora, \(\mathbf{A} \in \mathbb{R}^{n \times n}\), \(\mathbf{B} \in \mathbb{R}^{n \times m}\), \(\mathbf{C} \in \mathbb{R}^{p \times n}\) és \(\mathbf{D} \in \mathbb{R}^{p \times m}\) a rendszert leíró konstans elemű mátrixok.
+    </p>
 
-% 2. Állapottér modell és átviteli függvény létrehozása
-sys = ss(A, B, C, D);           % State-Space (állapottér) objektum létrehozása
-W = tf(sys);                    % Átviteli függvény kiszámítása az állapottérből
+    <h3 class="subsection-title" id="sec-6-1-1">6.1.1. Az átviteli függvény pólusainak és a rendszermátrix sajátértékeinek kapcsolata</h3>
+    <p>
+        Az (6.3) és (6.4) egyenletek Laplace-transzformálásával (zérus kezdeti feltételek mellett) az átviteli függvény mátrix:
+    </p>
+    <div class="equation-row">
+        <div class="equation-math">$$\mathbf{W}(s) = \mathbf{C}(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B} + \mathbf{D}$$</div>
+        <div class="equation-num">(6.5)</div>
+    </div>
+    <p>
+        Folytonos idejű LTI rendszer akkor és csak akkor aszimptotikusan stabilis, ha a rendszermátrix \(\mathbf{A}\) minden sajátértékének valós része szigorúan negatív: \(\text{Re}(\lambda_i) &lt; 0\), ahol \(\det(s\mathbf{I} - \mathbf{A}) = 0\).
+    </p>
 
-% 3. Sajátértékek (pólusok) és stabilitás ellenőrzése
-polusok = eig(A);               % A mátrix sajátértékei = rendszer pólusai
-% Ha minden pólus valós része < 0, a rendszer aszimptotikusan stabilis!
+    <h3 class="subsection-title" id="sec-6-1-2">6.1.2. Hasonlósági transzformáció</h3>
+    <p>
+        Bármely invertálható \(\mathbf{T} \in \mathbb{R}^{n \times n}\) transzformációs mátrixszal \(\tilde{\mathbf{x}} = \mathbf{T}^{-1}\mathbf{x}\) új állapotváltozók vezethetők be, amelyre \(\tilde{\mathbf{A}} = \mathbf{T}^{-1}\mathbf{A}\mathbf{T}\), \(\tilde{\mathbf{B}} = \mathbf{T}^{-1}\mathbf{B}\), \(\tilde{\mathbf{C}} = \mathbf{C}\mathbf{T}\), \(\tilde{\mathbf{D}} = \mathbf{D}\).
+    </p>
 
-% 4. Irányíthatóság és megfigyelhetőség vizsgálata
-Mi = ctrb(A, B);                % Irányíthatósági mátrix: [B, A*B, ...]
-rang_i = rank(Mi);              % Ha rang_i == length(A), akkor irányítható
+    <h3 class="subsection-title" id="sec-6-1-3">6.1.3. Az állapottér egyenletek megoldása</h3>
+    <p>
+        Időtartományban az állapotvektor általános megoldása kezdeti feltételekkel:
+    </p>
+    <div class="equation-row">
+        <div class="equation-math">$$\mathbf{x}(t) = e^{\mathbf{A}t}\mathbf{x}(0) + \int_0^t e^{\mathbf{A}(t-\tau)}\mathbf{B}\mathbf{u}(\tau)\,d\tau$$</div>
+        <div class="equation-num">(6.6)</div>
+    </div>
 
-Mo = obsv(A, C);                % Megfigyelhetőségi mátrix: [C; C*A; ...]
-rang_o = rank(Mo);              % Ha rang_o == length(A), akkor megfigyelhető</code></pre>
-        </div>
+    <!-- ===================================================================== -->
+    <!-- 6.1.4. KIDOLGOZOTT FELADATOK (2-ES TÍPUSÚ FELADATOK HELYE) -->
+    <!-- ===================================================================== -->
+    <h3 class="subsection-title" id="sec-6-1-4">6.1.4. Kidolgozott feladatok állapottér egyenletekre és megoldásaikra</h3>
 
-        <!-- 2. kód -->
-        <h3 class="subsection-title" id="kod-2">1.2.2. Állapotvisszacsatolás (K) és referenciajel-kompenzáció (N)</h3>
-        <div class="programlisting-box">
-            <div class="program-header">
-                <span>2. feladat – Pólusáthelyezés és stacionárius hiba kinullázása (MATLAB)</span>
-                <button class="copy-btn" onclick="copyCode('code2')">Kód másolása</button>
-            </div>
-            <pre><code id="code2" class="language-matlab">% Előírt zárt kör pólusok megadása (például -5 és -6)
-P_eloir = [-5, -6];             % Ide akarjuk eltolni a rendszer pólusait
+    <h4 class="subsubsection-title" id="feladat-2-1">6.1.4.1. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül az 1. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
+    </div>
 
-% Állapotvisszacsatoló erősítésvektor (K) számítása
-K = acker(A, B, P_eloir);       % SISO rendszerre Ackermann-formulával
-% K = place(A, B, P_eloir);     % Alternatíva (több bemenetre is jó, de nem lehet többszörös pólus)
+    <h4 class="subsubsection-title" id="feladat-2-2">6.1.4.2. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül a 2. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
+    </div>
 
-% Zárt kör rendszermátrixa visszacsatolás után: A_zart = A - B*K
-A_zart = A - B * K;             % Ellenőrzés: eig(A_zart) meg kell egyezzen P_eloir-ral!
+    <!-- ===================================================================== -->
+    <!-- 6.2. ÁLLAPOTIRÁNYÍTÁS SZEKCIÓ -->
+    <!-- ===================================================================== -->
+    <h2 class="section-title" id="sec-6-2">6.2. Állapotirányítás</h2>
 
-% Referenciajel-kompenzációs erősítés (N) számítása (hogy egységugrásra 1-re álljon be)
-% Képlet: N = -1 / (C * inv(A - B*K) * B)
-N = -1 / (C * ((A - B * K) \ B)); 
+    <h3 class="subsection-title" id="sec-6-2-1">6.2.1. Állapotvisszacsatolás és hatása a rendszer időállandóira</h3>
+    <p>
+        Lineáris állapotvisszacsatolás esetén a beavatkozó jelet az \(\mathbf{u}(t) = -\mathbf{K}\mathbf{x}(t) + \mathbf{N}\mathbf{r}(t)\) törvény szerint képezzük. Ekkor a zárt kör rendszermátrixa \(\mathbf{A}_z = \mathbf{A} - \mathbf{B}\mathbf{K}\) alakú lesz.
+    </p>
 
-% Zárt rendszer létrehozása és ugrásválasz kirajzolása
-sys_zart = ss(A - B * K, B * N, C, D);
-figure;
-step(sys_zart);                 % Egységugrás-válasz ábrázolása
-grid on;
-title('Zárt kör ugrásválasza állapotvisszacsatolással');</code></pre>
-        </div>
+    <h3 class="subsection-title" id="sec-6-2-2">6.2.2. Irányíthatósági mátrix</h3>
+    <p>
+        A pólusok tetszőleges áthelyezhetőségének szükséges és elégséges feltétele, hogy az irányíthatósági mátrix teljes rangú legyen:
+    </p>
+    <div class="equation-row">
+        <div class="equation-math">$$\mathbf{M}_i = \begin{bmatrix} \mathbf{B} & \mathbf{A}\mathbf{B} & \mathbf{A}^2\mathbf{B} & \dots & \mathbf{A}^{n-1}\mathbf{B} \end{bmatrix}, \qquad \text{rank}(\mathbf{M}_i) = n$$</div>
+        <div class="equation-num">(6.7)</div>
+    </div>
 
-        <!-- 3. kód -->
-        <h3 class="subsection-title" id="kod-3">1.2.3. Megfigyelő (Luenberger-állapotbecslő) tervezése</h3>
-        <div class="programlisting-box">
-            <div class="program-header">
-                <span>3. feladat – Állapotmegfigyelő erősítés (L) számítása (MATLAB)</span>
-                <button class="copy-btn" onclick="copyCode('code3')">Kód másolása</button>
-            </div>
-            <pre><code id="code3" class="language-matlab">% A megfigyelő pólusait 3-5-ször gyorsabbra (negatívabbra) választjuk, mint a zárt körét
-P_obs = [-20, -25];             % Megfigyelő előírt pólusai
+    <h3 class="subsection-title" id="sec-6-2-3">6.2.3. Konstans referenciajel előírása és referenciajel kompenzáció</h3>
+    <p>
+        Stacionárius állapotban (\(\dot{\mathbf{x}} = \mathbf{0}\)) az egységnyi statikus erősítés biztosításához az \(\mathbf{N}\) előrecsatolási mátrix (SISO esetben skalár):
+    </p>
+    <div class="equation-row">
+        <div class="equation-math">$$N = -\frac{1}{\mathbf{C}(\mathbf{A} - \mathbf{B}\mathbf{K})^{-1}\mathbf{B}}$$</div>
+        <div class="equation-num">(6.8)</div>
+    </div>
 
-% Dualitás elve alapján (A', C' transzponáltakkal számolunk, majd transzponáljuk az eredményt)
-L = acker(A', C', P_obs)';      % Megfigyelő erősítésvektor (n x p)
+    <h3 class="subsection-title" id="sec-6-2-5">6.2.5. Megfigyelő (állapotbecslő)</h3>
+    <p>
+        Amennyiben nem minden állapotváltozó mérhető közvetlenül, Luenberger-féle állapotmegfigyelő alkalmazható, amelynek hibadinamikáját az \(\mathbf{A} - \mathbf{L}\mathbf{C}\) mátrix sajátértékei határozzák meg (feltétele a teljes megfigyelhetőség: \(\text{rank}(\mathbf{M}_o) = n\)).
+    </p>
 
-% Megfigyelő hibadinamikájának ellenőrzése: (A - L*C) sajátértékei
-A_obs = A - L * C;              % eig(A_obs) meg kell egyezzen P_obs-szal!
+    <!-- ===================================================================== -->
+    <!-- 6.2.10. KIDOLGOZOTT FELADATOK AZ ÁLLAPOTIRÁNYÍTÁSRA -->
+    <!-- ===================================================================== -->
+    <h3 class="subsection-title" id="sec-6-2-10">6.2.10. Kidolgozott feladatok az állapotirányításra</h3>
 
-% Teljes (megfigyelőre alapozott) szabályozott kör összeállítása
-sys_reg = reg(sys, K, L);       % Beépített MATLAB függvény szabályozó + megfigyelő összekötésére</code></pre>
-        </div>
+    <h4 class="subsubsection-title" id="feladat-2-3">6.2.10.1. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül a 3. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
+    </div>
+
+    <h4 class="subsubsection-title" id="feladat-2-4">6.2.10.2. Megoldás</h4>
+    <div class="solution-section">
+        <p><em>Ide kerül a 4. kidolgozott 2-es típusú feladat levezetése, kicsi képe és MATLAB kódja.</em></p>
     </div>
 
     <!-- Alsó navigációs sáv -->
     <div class="navfooter">
         <table class="nav-table">
             <tr>
-                <td class="nav-left"><a href="#tartalom">&laquo; Vissza a tetejére</a></td>
-                <td class="nav-center"><a href="#elmelet">Elméleti képletek</a></td>
-                <td class="nav-right"><a href="#kodok">MATLAB kódok</a></td>
+                <td class="nav-left"><a href="index.html">Vissza</a></td>
+                <td class="nav-center"><a href="#tartalom">Tartalomjegyzék</a></td>
+                <td class="nav-right"><a href="#tartalom">Fel</a></td>
             </tr>
         </table>
     </div>
 
-    <script>
-        function copyCode(elementId) {
-            const codeText = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(codeText).then(() => {
-                alert("A MATLAB kód kimásolva a vágólapra!");
-            });
-        }
-    </script>
+</div>
+
+<script>
+    // Kizárólag a MATLAB kód másolása a vágólapra
+    function copyCodeOnly(codeElementId, btn) {
+        const codeText = document.getElementById(codeElementId).innerText;
+        navigator.clipboard.writeText(codeText).then(() => {
+            const orig = btn.innerText;
+            btn.innerText = "Kimásolva!";
+            setTimeout(() => { btn.innerText = orig; }, 1500);
+        });
+    }
+</script>
 
 </body>
 </html>
