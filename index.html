@@ -432,7 +432,7 @@
                 <ul class="toc-list" id="tocList">
                     <li><a href="#feladat-1"><span class="toc-num">1</span> 1. példafeladat – Kéttömegű mechanikai lengőrendszer</a></li>
                     <li><a href="#feladat-2"><span class="toc-num">2</span> 2. példafeladat – Csatolt elsőrendű dinamikai rendszer</a></li>
-                    <li><a href="#feladat-3"><span class="toc-num">3</span> 3. példafeladat – (következő feladat)</a></li>
+                    <li><a href="#feladat-3"><span class="toc-num">3</span> 3. példafeladat – Harmadrendű átviteli függvény és rezonanciacsúcs</a></li>
                     <li><a href="#feladat-4"><span class="toc-num">4</span> 4. példafeladat – (következő feladat)</a></li>
                 </ul>
             </div>
@@ -648,15 +648,113 @@ saveas(fig, 'valaszfuggvenyek.png'); % Az elkészült grafikon mentése .png fá
             </div>
 
             <!-- ===================================================================== -->
-            <!-- 3. PÉLDAFELADAT BLOKK (HELYŐRZŐ) -->
+            <!-- 3. PÉLDAFELADAT BLOKK -->
             <!-- ===================================================================== -->
-            <h2 class="section-heading" id="feladat-3">3. példafeladat</h2>
+            <h2 class="section-heading" id="feladat-3">3. példafeladat – Harmadrendű átviteli függvény és rezonanciacsúcs</h2>
             <div class="task-card searchable">
                 <div class="task-card-header">
-                    <span>3. kidolgozott példa</span>
+                    <span>3. kidolgozott példa – Differenciálegyenlet, pólus-zérus térkép, Bode-csúcs, időválaszok és Simulink</span>
                 </div>
                 <div class="task-card-body">
-                    <p><em>Ide kerül a 3. feladat kidolgozása.</em></p>
+
+                    <div class="wiki-figure">
+                        <a href="K%C3%A9perny%C5%91k%C3%A9p%202026-12-16%20012017.png" target="_blank" title="Kattints a nagyításhoz">
+                            <img src="K%C3%A9perny%C5%91k%C3%A9p%202026-12-16%20012017.png" alt="3. példafeladat" onerror="this.parentElement.parentElement.style.display='none'">
+                        </a>
+                        <div class="wiki-caption">3.1. ábra (nagyítás kattintással)</div>
+                    </div>
+
+                    <h3 class="sub-heading">1(a) A rendszert leíró differenciálegyenlet</h3>
+                    <p>A nevező szorzatának felbontása:</p>
+                    <div class="math-box">
+                        $$(s + 6)(s^2 + 2s + 2) = s^3 + 2s^2 + 2s + 6s^2 + 12s + 12 = s^3 + 8s^2 + 14s + 12$$
+                    </div>
+                    <p>Keresztbeszorzás a \(G(s) = \frac{Y(s)}{U(s)}\) átviteli függvényből:</p>
+                    <div class="math-box">
+                        $$\frac{Y(s)}{U(s)} = \frac{s + 5}{s^3 + 8s^2 + 14s + 12} \implies (s^3 + 8s^2 + 14s + 12)Y(s) = (s + 5)U(s)$$
+                    </div>
+                    <p>Inverz Laplace-transzformáció (zérus kezdeti feltételekkel, \(s^k \rightarrow \frac{d^k}{dt^k}\)):</p>
+                    <div class="math-box">
+                        $$\dddot{y}(t) + 8\ddot{y}(t) + 14\dot{y}(t) + 12y(t) = \dot{u}(t) + 5u(t)$$
+                    </div>
+
+                    <h3 class="sub-heading">1(b)–1(d) MATLAB megvalósítás</h3>
+                    <div class="matlab-box">
+                        <div class="matlab-box-header">
+                            <span>MATLAB script</span>
+                            <button class="copy-btn" onclick="copyCodeOnly('matlab-3', this)">Másolás</button>
+                        </div>
+                        <pre><code id="matlab-3" class="language-matlab">clear; clc; close all;              % Munkaterület, parancsablak és nyitott ábrák törlése
+
+%% 1(b) feladat: Átviteli függvény objektum, pólusok, zérusok és pzmap
+s = tf('s');                        % Laplace-operátor ('s') definiálása
+G = (s + 5) / ((s + 6)*(s^2 + 2*s + 2)) % Átviteli függvény létrehozása (pontosvessző nélkül kiírja)
+
+p = pole(G)                         % Nevező gyökei (pólusok: -6 és -1 +- 1j)
+z = zero(G)                         % Számláló gyökei (zérus: -5)
+
+figure;                             % Új ablak nyitása
+pzmap(G);                           % Pólus-zérus térkép kirajzolása a komplex számsíkon
+grid on;                            % Rácsvonalak bekapcsolása
+title('Pólus-zérus térkép');        % Ábra címe
+
+%% 1(c) feladat: Bode-diagram és a legnagyobb amplitúdójú frekvencia keresése
+figure;                             % Új ablak nyitása a Bode-diagramnak
+bode(G);                            % Amplitúdó- és fáziskarakterisztika kirajzolása
+grid on;                            % Rácsvonalak bekapcsolása
+title('G(s) Bode-diagramja');       % Ábra címe
+
+w = logspace(-2, 2, 10000);         % Sűrű logaritmikus frekvenciavektor (10^-2-től 10^2 rad/s-ig)
+[mag, phase] = bode(G, w);          % Amplitúdó (abszolút értékben, nem dB!) és fázis [fok] lekérése
+mag   = squeeze(mag);               % 3D tömb egydimenziós vektorrá alakítása
+phase = squeeze(phase);             % Fázisvektor egydimenzióssá alakítása
+
+[max_erosites, idx] = max(mag);     % Legnagyobb erősítés értékének és indexének megkeresése
+w_max     = w(idx)                  % Legnagyobb amplitúdóhoz tartozó körfrekvencia [rad/s]
+f_max     = w_max / (2*pi)          % Ugyanez frekvenciában [Hz] (f = w / 2*pi)
+fazis_max = phase(idx)              % Fáziseltérés ezen a frekvencián [fok]
+
+%% 1(d) feladat: Ugrás- és impulzusválasz egy közös grafikonon
+t = 0:0.01:8;                       % Idővektor 0-tól 8 másodpercig, 0.01 s lépésközzel
+
+y_ugras = step(G, t);               % Egységugrás-válasz kiszámítása
+y_imp   = impulse(G, t);            % Impulzusválasz kiszámítása
+
+figure;                             % Új grafikus ablak nyitása
+plot(t, y_ugras, t, y_imp);         % Ugrás- és impulzusválasz ábrázolása közös koordináta-rendszerben
+grid on;                            % Rácsvonalak bekapcsolása
+legend('Ugrásválasz', 'Impulzusválasz'); % Jelmagyarázat
+title('A rendszer ugrás- és impulzusválasza');
+xlabel('Idő [s]');                  % Vízszintes tengely felirata
+ylabel('Amplitúdó');                % Függőleges tengely felirata</code></pre>
+                    </div>
+
+                    <h3 class="sub-heading">1(b)–1(c) Pólusok, zérusok, stabilitás és frekvenciaválasz jellemzők</h3>
+                    <div class="math-box">
+                        <ul>
+                            <li><strong>Pólusok (\((s + 6)(s^2 + 2s + 2) = 0\) gyökei):</strong> \(p_1 = -6\) és \(p_{2,3} = -1 \pm 1j\)</li>
+                            <li><strong>Zérus (\(s + 5 = 0\) gyöke):</strong> \(z_1 = -5\)</li>
+                            <li><strong>Stabilitás:</strong> A rendszer <strong>aszimptotikusan stabilis</strong> (és BIBO-stabilis), mert minden pólusa szigorúan a bal oldali komplex félsíkon helyezkedik el, azaz minden pólus valós része negatív (\(\text{Re}(p_1) = -6 &lt; 0\) és \(\text{Re}(p_{2,3}) = -1 &lt; 0\)).</li>
+                            <li><strong>Legnagyobb válaszamplitúdóhoz tartozó frekvencia:</strong> \(\omega_{\text{max}} \approx 0{,}156\text{ rad/s}\) (\(f_{\text{max}} \approx 0{,}0249\text{ Hz}\))</li>
+                            <li><strong>Fáziseltérés ezen a frekvencián:</strong> \(\varphi(\omega_{\text{max}}) \approx -8{,}69^\circ\)</li>
+                        </ul>
+                        <p><strong>Tranziens függvény valós alakban:</strong></p>
+                        $$y_{\text{tr}}(t) = c_1 e^{-6t} + e^{-t}\big(c_2 \cos(t) + c_3 \sin(t)\big) \qquad (c_1, c_2, c_3 \in \mathbb{R})$$
+                    </div>
+
+                    <h3 class="sub-heading">1(e) Simulink szimuláció összeállítása</h3>
+                    <p>Nyiss egy új modellt (<code>simulink</code> \(\rightarrow\) <em>Blank Model</em>), és kösd össze az alábbi blokkokat:</p>
+                    <ul class="simulink-list">
+                        <li><strong>Sine Wave</strong> (<em>Sources</em>): <code>Amplitude = 1</code>, <code>Frequency (rad/sec) = 2</code></li>
+                        <li><strong>Random Number</strong> (<em>Sources</em>): <code>Mean = 0</code>, <code>Variance = 0.01</code> (mivel a szórás \(\sigma = 0{,}1\), a variancia \(\sigma^2 = 0{,}1^2 = 0{,}01\)), <code>Sample time = 0.01</code></li>
+                        <li><strong>Add</strong> (<em>Math Operations</em>): összeadja a <em>Sine Wave</em> és a <em>Random Number</em> jeleit \(\rightarrow\) ez adja az \(u(t) = \sin(2t) + w(t)\) bemenetet</li>
+                        <li><strong>Transfer Fcn</strong> (<em>Continuous</em>):
+                            <br>• <code>Numerator = [1 5]</code> (a számláló \(s + 5\) együtthatói)
+                            <br>• <code>Denominator = [1 8 14 12]</code> (a nevező \(s^3 + 8s^2 + 14s + 12\) együtthatói)
+                            <br>• Bemenete az <em>Add</em> blokk kimenete</li>
+                        <li><strong>Scope</strong> (<em>Sinks</em>): a <em>Transfer Fcn</em> kimenetére kötve megjeleníti a rendszer válaszát.</li>
+                    </ul>
+
                 </div>
             </div>
 
